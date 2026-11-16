@@ -87,7 +87,7 @@
     "stablyai/orca": {
       "first_seen": "2026-08-10",
       "stars_at_first": "41.8k",
-      "last_update": "2026-08-10",
+      "last_update": "2026-11-16",
       "category": "信息与工作流提效·多Agent编码工作台",
       "level": "🏢大型平台"
     },
@@ -346,7 +346,7 @@
     "helium10-helium": {
       "first_seen": "2026-08-24",
       "stars_at_first": "Helium 10官方",
-      "last_update": "2026-08-24",
+      "last_update": "2026-11-16",
       "category": "🛒 跨境电商",
       "level": "🏢大型平台"
     },
@@ -1472,7 +1472,8 @@
       "category": "信息与工作流提效·Agent管理平台",
       "scene": "📡 信息与工作流提效",
       "first_seen": "2026-10-05",
-      "stars_at_first": "9.1万星"
+      "stars_at_first": "9.1万星",
+      "last_update": "2026-11-16"
     },
     "hindsight-agent-memory": {
       "name": "Hindsight",
@@ -2797,13 +2798,253 @@
       "category": "📤 发行",
       "level": "🏢大型平台",
       "url": "https://36kr.com/p/4054059763570304"
+    },
+    "claude-fable-52": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月9日发布",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Claude Fable 5.2 / Mythos 5.2",
+      "level": "🏢大型平台",
+      "url": "https://www.anthropic.com/news"
+    },
+    "gemini-4-hydrogen": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月12日发布",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Gemini 4 Hydrogen",
+      "level": "🏢大型平台",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+    },
+    "poppy-chatgpt-wallet": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月13日发布",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·Poppy v1.0 + ChatGPT Wallet",
+      "level": "🏢大型平台",
+      "url": "https://openai.com/index/introducing-chatgpt-wallet/"
+    },
+    "qwen4-max": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月16日发布",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Qwen4-Max",
+      "level": "🏢大型平台",
+      "url": "https://tongyi.aliyun.com"
+    },
+    "longcat-25": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "MIT 开源",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·LongCat-2.5",
+      "level": "🏗️中型框架",
+      "url": "https://huggingface.co/meituan-longcat/LongCat-2.5"
+    },
+    "langchain-series-c": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "3亿美元 C 轮",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·LangChain 3亿美元 C 轮",
+      "level": "🏗️中型框架",
+      "url": "https://www.langchain.com/blog/series-c"
+    },
+    "jungle-scout-agents": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月11日发布",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·Jungle Scout Agents",
+      "level": "🏗️中型框架",
+      "url": "https://www.junglescout.com/products/agents/"
+    },
+    "amazon-alexa-amelia": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月9日起开放",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·Amazon 文本购物 + Amelia",
+      "level": "🏢大型平台",
+      "url": "https://www.aboutamazon.com/news/retail/alexa-for-shopping"
+    },
+    "tiktok-shop-bfcm": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月9日至13日",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·TikTok Shop 旺季三件套",
+      "level": "🏢大型平台",
+      "url": "https://seller.tiktokglobalshop.com"
+    },
+    "elevenlabs-elevenai": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月11日发布",
+      "last_update": "2026-11-16",
+      "category": "🖥️ 内容生产·ElevenLabs ElevenAI",
+      "level": "🏗️中型框架",
+      "url": "https://elevenlabs.io/blog/nyc-summit"
+    },
+    "spacefast": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "PH 11月12日 #5",
+      "last_update": "2026-11-16",
+      "category": "📤 发行·Spacefast by Automattic",
+      "level": "🏗️中型框架",
+      "url": "https://spacefast.com"
+    },
+    "seller-snap-mcp": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月12日上线",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·Seller Snap MCP",
+      "level": "🔧小而美",
+      "url": "https://www.sellersnap.io"
+    },
+    "neura-hq": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "PH 11月12日 #15",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·Neura HQ",
+      "level": "🔧小而美",
+      "url": "https://www.producthunt.com/products/neura-hq"
+    },
+    "nectar-creator-agent": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月12日发布",
+      "last_update": "2026-11-16",
+      "category": "📤 发行·Nectar Creator Agent",
+      "level": "🏗️中型框架",
+      "url": "https://www.tmcnet.com/usubmit/2026/11/12/10480792.htm"
+    },
+    "helium10-mcp": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "Diamond 含 1000 次/月",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·Helium 10 MCP 连接器",
+      "level": "🔧小而美",
+      "url": "https://www.helium10.com/pricing"
+    },
+    "insight-agent-store": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月12日全球上线",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Insight Agent Store",
+      "level": "🏗️中型框架",
+      "url": "https://www.insight.com"
+    },
+    "agentrun": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "HN 11月12日",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·AgentRun",
+      "level": "🔧小而美",
+      "url": "https://agentrun.ai"
+    },
+    "radioso": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "HN Show HN",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·radioso",
+      "level": "🏗️中型框架",
+      "url": "https://github.com/radioso-ai/radioso"
+    },
+    "agentes-chat": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "新项目 675 星",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·agentes-chat",
+      "level": "🔧小而美",
+      "url": "https://github.com/agentes-chat/agentes-chat"
+    },
+    "plurai-simulation": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "PH 11月12日 #1",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Plurai Simulation",
+      "level": "🔧小而美",
+      "url": "https://www.producthunt.com/products/plurai"
+    },
+    "youart-desktop": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "PH 11月12日 #2",
+      "last_update": "2026-11-16",
+      "category": "🖥️ 内容生产·YouArt Desktop App",
+      "level": "🔧小而美",
+      "url": "https://www.producthunt.com/products/youart"
+    },
+    "novaryns": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "35 星",
+      "last_update": "2026-11-16",
+      "category": "🖥️ 内容生产·novaryns",
+      "level": "🔧小而美",
+      "url": "https://github.com/usscottli-ctrl/novaryns"
+    },
+    "codex-tiktok-video-factory": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "38 星",
+      "last_update": "2026-11-16",
+      "category": "🛒 跨境电商·codex-tiktok-video-factory",
+      "level": "🔧小而美",
+      "url": "https://github.com/yongyingZou/codex-tiktok-video-factory"
+    },
+    "templify-ai": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "PH 11月13日",
+      "last_update": "2026-11-16",
+      "category": "🖥️ 内容生产·Templify AI",
+      "level": "🔧小而美",
+      "url": "https://www.producthunt.com/products/templify-ai"
+    },
+    "deepnote-initiative-bench": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月13日发布",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Agent Initiative Benchmark",
+      "level": "🔧小而美",
+      "url": "https://github.com/deepnote/agent-initiative-benchmark"
+    },
+    "site-agent-readiness": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月13日",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·网站对 agent 的可用性体检",
+      "level": "🔧小而美",
+      "url": "https://www.lightsite.ai"
+    },
+    "united-blocks-agents": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月13日",
+      "last_update": "2026-11-16",
+      "category": "📤 发行·United 封第三方 agent 订票",
+      "level": "🏢大型平台",
+      "url": "https://www.united.com"
+    },
+    "doubao-work-third-party": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月12日更新",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·豆包工作接入第三方模型",
+      "level": "🏢大型平台",
+      "url": "https://www.doubao.com"
+    },
+    "bland-tofu-1": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月13日发布",
+      "last_update": "2026-11-16",
+      "category": "🖥️ 内容生产·Bland Tofu-1",
+      "level": "🔧小而美",
+      "url": "https://www.bland.ai"
+    },
+    "claude-code-review": {
+      "first_seen": "2026-11-16",
+      "stars_at_first": "11月15日公开",
+      "last_update": "2026-11-16",
+      "category": "📡 信息与工作流提效·Claude Code 评审流程公开",
+      "level": "🏗️中型框架",
+      "url": "https://claude.dev"
     }
   },
   "meta": {
     "created": "2026-06-02",
     "description": "已收录项目追踪清单，用于去重和更新检测",
-    "total_projects": 379,
-    "last_updated": "2026-11-09 weekly"
+    "total_projects": 409,
+    "last_updated": "2026-11-16 weekly"
   },
-  "last_updated": "2026-11-09 weekly"
+  "last_updated": "2026-11-16 weekly"
 }

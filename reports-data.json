@@ -1,5 +1,352 @@
 [
  {
+  "date": "2026-11-16",
+  "weekday": "周一",
+  "type": "weekly",
+  "weekRange": "2026年11月10日 - 11月16日",
+  "weekNo": "第46周",
+  "stats": {
+   "hot": 10,
+   "new": 14,
+   "note": 6
+  },
+  "total": 30,
+  "trends": [
+   {
+    "label": "1. agent 拿到了门牌和钱包，电商入口从搜索框挪到对话",
+    "desc": "11月13日一天内，Sierra 与 Meta 的 Poppy v1.0 解决了助手怎么进店（在 /.well-known/poppy 放配置文件、建在 OAuth 与 MCP 上、双向授权），OpenAI 的 ChatGPT Wallet 解决了怎么付钱（卡组织生成一次性凭证、逐笔生物识别、真实卡号不出场）。Shopify 在发布当天为175个以上国家的每个商家自动生成发现文件，等于把门禁铺到了第一天。但同一周美联航明确封掉第三方 agent 订票——技术能进门，不等于有资格进门。对卖家来说，该准备的不是再接一个机器人，而是结构化属性、准确库存、干净价格：agent 比的是规格，不是主图。"
+   },
+   {
+    "label": "2. 模型竞争从每百万 token 报价转向每任务成本",
+    "desc": "Qwen4-Max 把单任务平均成本从4.43美元压到1.67美元（降超60%），Fable 5.2 降价20%且 high 档分数与 Opus 5.5 max 档基本持平而单任务费用约一半，Gemini Hydrogen 用1.50与7.50美元的平价加 Orchestrator 自动换模型省下24%额度。Deepnote 把12个模型丢进 Slack 群当同事测出来更扎心的一组：Fable 5.2 比 GPT-6.1 Sol 贵17倍、分数还低，最极端一组价差430倍只差1.1分。选型该算的是跑完一个任务多少钱、该沉默时能不能闭嘴，而不是盯着 token 单价做决定。"
+   },
+   {
+    "label": "3. 开源与自托管补的是 agent 的账本与续跑，不是参数",
+    "desc": "LongCat-2.5 用 MIT 开源1.6万亿 MoE，在单卡不足80GB的国产算力上跑万亿参数；AgentRun 把每次跑完学到的东西提交进 agent 自己的 git 目录、服务器被杀也能续跑；Harness Memory 做跨 harness 的长期记忆；paperclip 按公司、agent、项目三级预算超限即停。GitHub 热度榜上跑得最快的已经不是更会写代码的模型，而是让 agent 可管、可续、可算账的那层基础设施——因为真正让人不敢放手的，从来不是能力不够，是出了事说不清。"
+   }
+  ],
+  "sections": [
+   {
+    "type": "hot",
+    "title": "🔥 热门 · 重大更新",
+    "items": [
+     {
+      "id": "2026-11-16-claude-fable-52",
+      "name": "Claude Fable 5.2 / Mythos 5.2",
+      "tagline": "Anthropic 11月9日发布共用同一套底层权重的 Claude Fable 5.2 与 Mythos 5.2，主打编程、推理、视觉与科研：官方披露 Fable 5.2 协调1000多个子智能体连续工作8天，从空文件夹写出能在笔记本启动的操作系统原型（内核、驱动、文件存储、窗口、登录界面、安装程序），并用30小时把费马大定理转写成可机器逐步校验的形式化证明；FrontierCode 2.0 在 xhigh 档拿49.1%，high 档45.3%与 Opus 5.5 的45.5%基本持平而单任务费用约为后者一半；API 降价约20%至输入8美元、输出40美元每百万 token，可选 Fast 模式最高2.5倍速（16与80美元），输出速度较5.1快30%；Fable 带网络安全与生物安全护栏、被拦截请求比5.1少约55%，Mythos 仅对通过审核的机构开放，CVE 复现率89.6%",
+      "stars": "11月9日发布",
+      "url": "https://www.anthropic.com/news",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：长链路、开放式的硬任务（造系统、形式化证明、从零设计电路板）过去要人盯几十个小时，模型只能交付片段\n怎么用：日常编码与知识工作仍用 Opus 5.5，只在任务足够开放、需要长时间自主迭代时切到 Fable；用 high 档起步，确认值得再上 xhigh——同一份评测里 xhigh 更贵也更慢；限时活动里 Pro 与 Team 席位可挪用最多一半周额度\n适合谁：跑数天级工程的研发团队、要做形式化验证与科研计算的机构"
+     },
+     {
+      "id": "2026-11-16-gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "tagline": "Google 11月12日发布 Gemini 4 Hydrogen，定位是日常执行引擎而不是最强大脑：默认 high 思考档在 Artificial Analysis Intelligence Index 上拿51分（超 Argon 的50，xhigh 档54），完成任务比同级模型快2.5倍，Terminal-Bench 4.1 从3.8 Flash 的18.2% 提到57%，编造性说法减少5倍以上，工具调用失败或搜索无结果时能自行改道；1M 上下文全窗统一价，输入1.50美元、输出7.50美元每百万 token；四个思考档 low/medium/high/xhigh；同日在 Antigravity 上线 Orchestrator，在同一会话里自动在 Carbon 与 Hydrogen 之间切换，Terminal-Bench 4.0 上接近 Carbon 成功率而平均少用24%额度、快19%；agent 越权减少最多81%、遇到不可能任务时绕过权限边界的概率降一半、对间接提示注入的抵抗力提升2.3倍；Gemini 应用、搜索、API、AI Studio、Android Studio、Sheets 全量开放",
+      "stars": "11月12日发布",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：每个流程都上最贵的模型，跑得慢还烧额度；用便宜模型又常在工具调用上翻车\n怎么用：把 Hydrogen 放在写代码、跑测试、验证改动这类高频执行环节，难判断的架构问题留给 Carbon 与 Argon；在 Antigravity 里直接开 Orchestrator 让它自己换模型；按任务难度选思考档，不要默认 xhigh\n适合谁：要压 agent 运行成本的工程团队、把 agent 嵌进产品的高频调用方"
+     },
+     {
+      "id": "2026-11-16-poppy-chatgpt-wallet",
+      "name": "Poppy v1.0 + ChatGPT Wallet",
+      "tagline": "11月13日两件事同时落地，把 agent 商业的最后两段打通。Sierra 与 Meta 联合发布个人代理协议 Poppy v1.0：接入企业在 /.well-known/poppy 放一份配置文件，说明开放哪些端点、怎么登录、允许执行哪些操作；协议直接建在 OAuth、HTTPS、OpenAPI 与 MCP 之上，用户侧决定只读还是可改可交易、企业侧划定外部助手最多能走多远，双方都点头一次交互才成立；Shopify 在发布当天为175个以上国家的每个商家自动生成发现文件，100多家设计伙伴含达美航空、1Password、Okta、Cloudflare，OpenAI 自己也在名单里。OpenAI 同日推出 ChatGPT Wallet：Dots 搜商品、比价、加购物车后必须停下，用户核对清单与金额并用人脸或指纹逐笔授权；卡组织生成一次性支付凭证，ChatGPT 与商家都看不到真实卡号，原有积分、权益与拒付保护保留；初期只对美国18岁以上 Pro 用户限量开放",
+      "stars": "11月13日发布",
+      "url": "https://openai.com/index/introducing-chatgpt-wallet/",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：助手访问商家网站只能当隐身访客，商家不敢把查订单、改地址、下单这类操作交给它；付款这一步更是死结\n怎么用：卖家先确认自己店铺的 poppy 发现文件是否已自动生成并能被读到（Shopify 商家默认已有），再把商品属性、库存、价格字段理干净——agent 比的是规格不是主图；想接支付的一方按令牌化流程接，别自己存卡号\n适合谁：做独立站与市场店铺的跨境卖家、要给自家 agent 接交易能力的团队"
+     },
+     {
+      "id": "2026-11-16-qwen4-max",
+      "name": "Qwen4-Max",
+      "tagline": "阿里 11月16日发布新一代基座 Qwen4-Max：总参数2.4万亿、每 token 激活约71B（比上代少25%），原生视觉、100万 token 上下文，采用 Qwen 稀疏注意力（QSA）加 Gated DeltaNet 的新 MoE 架构；Terminal-Bench 4.0 同为 xhigh 档下每次尝试平均 token 用量比 Qwen3.8-Max 少约47.5%、得分提升近28%；CodeArena 前端编程盲测 WebDev 方向全球第6（介于 GPT-6 Astra 与 Claude Fable 5.1 之间，中国模型最好成绩），Agents Last Exam 46.7分（提升18.8），Work360 全场景 52.69分（提升超10%）；单任务平均成本从4.43美元降到1.67美元、降幅超60%，缓存命中每百万 token 低至0.5元；内置 Live Delivery 机制先出可用首版再逐版扩展，一个物理科普网站需求最终交付14个可用版本；汽车零件加工编程单件人工投入从约475分钟降到24分钟；已上线千问 AI 平台 API，Qwen4 系列中小尺寸模型将陆续开源",
+      "stars": "11月16日发布",
+      "url": "https://tongyi.aliyun.com",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：长周期任务跑到一半崩、token 账单失控，交付物还只是半成品\n怎么用：走 Token Plan 或 QwenCloud API 接入，缓存命中价0.5元每百万 token 适合把固定上下文（系统提示、知识库、代码库）反复复用；需要渐进交付的场景用 Live Delivery，先要能用的第一版再迭代；在 QwenWork 与 Qoder 里可直接试\n适合谁：要把 agent 嵌进产线、投研、法务等专业流程的企业；对单任务成本敏感的高频调用方"
+     },
+     {
+      "id": "2026-11-16-longcat-25",
+      "name": "LongCat-2.5",
+      "tagline": "美团11月10日正式开源 LongCat-2.5，MIT 协议，可商用推理部署与二次训练、无需额外授权：面向长程智能体任务的原生多模态模型，总参数1.6万亿、每 token 激活约480亿、支持100万上下文；视觉不走外挂模块，而是把图像转成多层级离散 token 交给主干统一处理，视觉码本与主干联合训练；推理用 W4A4 方案把专家权重与激活同时量化到4bit，走原生 INT4 矩阵乘；官方强调这是针对显存与带宽受限的国产算力做的协同优化——在单卡显存不足80GB的条件下承载万亿参数 MoE；复杂代码库开发、完整项目构建、Visual Coding 与专业办公场景的端到端交付能力均有提升；权重已放 HuggingFace，另有 API 平台",
+      "stars": "MIT 开源",
+      "url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：想在自有算力上跑万亿级 agent 模型，卡在显存不够、带宽不够、许可证不让商用\n怎么用：从 HuggingFace 拉权重按官方部署策略起服务，先在一台80GB以下的卡上验证 INT4 路径能跑通再扩；把 100万上下文留给真正需要跨文件、跨文档的长程任务，短任务别硬塞\n适合谁：要在国产芯片上自建 agent 推理的团队、需要可商用可改权重的企业"
+     },
+     {
+      "id": "2026-11-16-langchain-series-c",
+      "name": "LangChain 3亿美元 C 轮",
+      "tagline": "LangChain 11月13日宣布完成3亿美元 C 轮、估值30亿美元（约一年前1.25亿的两倍多），CapitalG 领投，GIC、DFJ Growth、IVP、Sapphire 参与，Salesforce Ventures、Insight、QuantumLight、MongoDB Ventures 新进，Sequoia、Amplify、Benchmark 加注；核心资产是框架无关的 LangSmith，官方口径已有7,000多家组织在用，从 Harvey、Rippling、Listen Labs 到 NVIDIA、Toyota、Salesforce；Clay 每月在 LangSmith 上监控数亿次 agent 运行，Workday 把新 agent 的部署时间从5个月压到一天以内；平台按 Agent Runtime、Agent Improvement、Agent Governance 三块搭，11月20日还有一轮新能力发布",
+      "stars": "3亿美元 C 轮",
+      "url": "https://www.langchain.com/blog/series-c",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：agent 上生产后不知道它每一步干了什么、哪次变差了、花了多少钱，换个模型或框架就得重搭监控\n怎么用：把 trace 与 eval 先接上再谈扩容，用同一套流程在两个模型供应商上各跑一遍做对比；把权限、失败恢复与总运行成本写成验收项，不要只看 demo\n适合谁：要统一治理多个 agent 项目的平台团队、正在做 agent 选型的企业"
+     },
+     {
+      "id": "2026-11-16-jungle-scout-agents",
+      "name": "Jungle Scout Agents",
+      "tagline": "Jungle Scout 11月11日在企业平台 Cobalt 里上线 Agents：用大白话描述需求就能建 agent，agent 24小时盯品牌目录、竞品与类目，解释变了什么、为什么变，并在还来得及的时候把问题和机会一起报出来，每条建议附预估影响；开箱6个预置 agent——Market Opportunity Scout（找有潜力的商品属性、没人占的价格带、季节性需求）、Buy Box Monitor（丢 Buy Box、未授权卖家、listing 被压制、断货风险）、Catalog Monitor（解释销量、流量、转化与类目份额的变化）、Ad Monitor（找浪费的广告花费与值得放大的活动）、Category Tracker（谁在涨份额、需求在往哪移）、Competitor Tracker（跟特定竞品动作）；数据底座是11年以上、6亿商品、2,400万关键词、覆盖18% 亚马逊 GMV 加品牌自己的账户数据；早期客户6天内跑到10个 agent，其中一个替掉了周一手工表；2027年1月31日前客户免费使用并可协助建第一个 agent",
+      "stars": "11月11日发布",
+      "url": "https://www.junglescout.com/products/agents/",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：每周都在重复回答同样的问题——丢没丢 Buy Box、份额在往哪走、谁在动价、下一个机会在哪，答案要几小时且到开会时已经过期\n怎么用：先只开 Buy Box Monitor 与 Catalog Monitor 两个，跑两周对照自己后台数据校准准确度，再按需要加 Ad Monitor；把预估影响当排序参考而不是决策依据\n适合谁：做品牌化的亚马逊卖家、同时管几十到上千 ASIN 的电商团队"
+     },
+     {
+      "id": "2026-11-16-amazon-alexa-amelia",
+      "name": "Amazon 文本购物 + Amelia",
+      "tagline": "亚马逊11月9日起向部分美国用户开放 Alexa for Shopping 的文本购物入口，11月13日进一步说明：可以把商品照片、想买的东西直接发短信给这个购物 agent，让它加购、下单、盯价格与优惠；官方把 Rufus 与 Alexa+ 合并成 Alexa for Shopping，明确目标是让 Alexa 成为用户的首选购物 agent。卖家侧同周出现 Amelia——面向一小批美国卖家的 AI 助手，能直接回答销量如何、黑五该准备什么，并开始接手处理延迟发货这类具体问题，官方说后续会放开更多无需人工介入的任务；印度市场那边，负责卖家体验的负责人把下一步明确说成 agentic selling：agent 找机会、agent 代卖家执行，但重要决策卖家保留最终决定权",
+      "stars": "11月9日起开放",
+      "url": "https://www.aboutamazon.com/news/retail/alexa-for-shopping",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：买家入口从搜索框挪到对话框，listing 被 agent 读不懂就等于没上架\n怎么用：把属性字段当第一优先级修——尺寸、材质、兼容性、成分、保修写全写准，因为 agent 是按规格比价而不是被主图说服；标题与五点别堆关键词，写清适用场景；库存与价格数据要保持实时，agent 会因为缺货直接换别家\n适合谁：做美国站的亚马逊卖家、要提前适配对话式入口的品牌方"
+     },
+     {
+      "id": "2026-11-16-tiktok-shop-bfcm",
+      "name": "TikTok Shop 旺季三件套",
+      "tagline": "TikTok Shop 本周连发三件与卖家直接相关的事。一是全托管内容中心升级：分概览与管理两块，概览里能快速发视频或照片、开自动发布、用照片与视频 AI 生成器、看近7天 GMV 与播放量；照片生成器向符合条件商家开放，素材直接取商品详情页图片，不用拍摄剪辑就能出带货图文；管理里集中看已发布内容、素材、AI 生成项目与质检记录。二是美国 BFCM 2026 规则：活动期11月11日至11月30日（PT），准入看 SPS、账号风险状态、AHR、延迟发货率、买家投诉率、商品评分与搜索推荐资格；11月11日至12月5日的合格订单本地发货最多延2个工作日、国际发货最多延2个自然日（近30天延迟发货率需不高于20%）；11月11日16:00 PT 至12月31日售出的合格商品退货期自动延到2027年2月10日，走 API 的商家必须同步改退货二维码有效期；新增两个高风险退货控制项默认开启，自动拒绝高欺诈风险退款、把疑似滥用请求转人工审核并给倒计时；预售与按订单生产可由符合条件的商家在后台自助开通。三是11月9日东南亚上线海运直邮，首批新加坡与马来西亚，大件重货成本比空运降30%到80%，新加坡与西马参考时效16到21个自然日、东马25到32个自然日，商家只需把包裹送到国内集货仓",
+      "stars": "11月9日至13日",
+      "url": "https://seller.tiktokglobalshop.com",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：旺季前要在后台翻好几页对活动要求、拍素材、改退货逻辑，漏一项就错过流量或被判违规\n怎么用：先在内容中心用照片生成器把现有详情页图片批量做成图文，省掉拍摄；再按活动指南逐项核 SPS、延迟发货率、商品评分；走 API 的立刻把退货窗口逻辑改到2027年2月10日；大件货品去履约表现页评估海运直邮\n适合谁：TikTok Shop 美国站与东南亚站卖家、旺季前要批量出内容与核规则的运营"
+     },
+     {
+      "id": "2026-11-16-elevenlabs-elevenai",
+      "name": "ElevenLabs ElevenAI",
+      "tagline": "ElevenLabs 11月11日在纽约 Summit 上发布一批东西：ElevenAI（预览）把会议转录、跨会议检索、听写、实时协助与 agent 跟进合成一个应用，底层是新的语音转文字模型 Scribe v3，听写支持90多种语言与行业术语，会议中会向所有参与者提示正在记录、结束后按人给摘要与待办，也能让 ElevenAgent 直接据会议记录起草邮件；ElevenAgents 加 Memory——把每次对话蒸馏成结构化记录，回头客再来时能记住偏好、限制与还没到期的约定（比如三月要搬家），CRM 仍是主档，Memory 存的是那些从来没字段可填的细节；还预览了 Interaction Engine，管话轮与打断、决定 agent 什么时候该说话什么时候该停，并按环节挑模型（分诊用便宜的、关键判断用强的）；Yahoo、Westgate、KPN 已在用",
+      "stars": "11月11日发布",
+      "url": "https://elevenlabs.io/blog/nyc-summit",
+      "sceneTag": "🖥️ 内容生产",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：会议记录工具只产出文字，决定和承诺还得人自己搬进任务系统；客服 agent 每次都像第一次见你\n怎么用：内部会议先小范围试点，把记录提示、外发前人工确认、以及哪句转录导出了哪个动作的审计链定下来再扩；Memory 上线后先只开只读，验证它记住的东西对不对\n适合谁：要把会议变成任务的企业团队、做语音客服与销售外呼的业务方"
+     }
+    ]
+   },
+   {
+    "type": "new",
+    "title": "✨ 新发现",
+    "items": [
+     {
+      "id": "2026-11-16-spacefast",
+      "name": "Spacefast by Automattic",
+      "tagline": "Automattic（WordPress.com 与 Tumblr 的母公司）11月9日推出并拆成独立公司的 Spacefast：给 agent 建出来的应用提供上线所需的一整套东西——托管、自定义域名、SQL 数据库、文件存储、邮件、分析，每次发布生成一个永久版本、可回滚，发布页上可以直接评论，反馈再交回 agent 继续改；不走必须在我这里生成的路子，而是通过 MCP、CLI 或聊天插件接 ChatGPT、Claude、Cursor、Codex、OpenClaw、Grok Bot、Muse、Pi，也可以直接连一个 Git 仓库；跑在 WordPress.com 与 Tumblr 同一套基础设施上（官方口径月150亿 PV）；免费个人版有月度额度，付费个人5美元每月起、团队15美元每人每月；内置应用认证、事务邮件与团队共享知识在路上",
+      "stars": "PH 11月12日 #5",
+      "url": "https://spacefast.com",
+      "sceneTag": "📤 发行",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：在对话框里做出来的东西永远停在预览链接，一到域名、数据库、登录就卡住\n怎么用：把 Spacefast 接进你已经在用的 agent，让它自己发布；先用免费版把流程跑通，再决定要不要绑正式域名；团队协作时用发布页评论代替截图来回\n适合谁：用 agent 做内部工具与小产品的非工程团队、要给客户交付可访问原型的乙方"
+     },
+     {
+      "id": "2026-11-16-seller-snap-mcp",
+      "name": "Seller Snap MCP",
+      "tagline": "Amazon 与 Walmart 的博弈论调价器 Seller Snap 11月12日上线 MCP 服务器与 API：把调价结果背后的数据（店铺、listing、利润、竞品）搬进 ChatGPT 与 Claude，加连接器、登录后直接用自然语言问——过去7天丢 Buy Box 份额最多的10个 listing 是哪些、这个月最赚钱的产品是哪些且利润率怎么比、哪些卖家与我的目录重叠最多；连接是只读的，能看数据但不能改价格、规则或设置，回答是方向性的、由卖家决定下一步；技术团队与代运营可以用 API 拿到同一批数据的文档化访问",
+      "stars": "11月12日上线",
+      "url": "https://www.sellersnap.io",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：调价跑出来的结果只躺在调价器自己的报表里，要跨库存、广告、财务一起看就得导表\n怎么用：在 ChatGPT 或 Claude 里加 Seller Snap 连接器并登录，先问丢 Buy Box 最多的10个 listing 验证数据对不对；再把同一个助手接上库存与广告数据，问跨源的问题\n适合谁：用调价器的亚马逊与沃尔玛卖家、代运营团队"
+     },
+     {
+      "id": "2026-11-16-neura-hq",
+      "name": "Neura HQ",
+      "tagline": "ZEPIC（200多家消费品牌在用的 AI 互动平台）11月12日发布 Neura，定位是会说话的店面：顾客从广告点进来、从 Google 商家资料跳进 WhatsApp、或者在品牌官网上开聊，这一条对话本身就是店面——问想要暖一点的沙发毯它给推荐并说明为什么合适；线上卖完了它去找最近有货的门店；下单、查物流、退换、客服都在同一个对话里；还能处理语音消息与照片，并把答不上来的问题列出来告诉你要补什么知识库；配置方式是跟它说话、把业务知识讲给它听、把工具接上，像带新人。首发在 Product Hunt 11月12日拿到当日第15",
+      "stars": "PH 11月12日 #15",
+      "url": "https://www.producthunt.com/products/neura-hq",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：从看到广告到拿到商品要八步（访问、浏览、搜索、比较、加购、凑单、结账、追单），每一步都在漏人\n怎么用：先接一个入口（官网聊天或 WhatsApp）跑两周，重点看它列出的未答问题清单，那是知识库的缺口；有线下门店的把库存接口接上，最近有货的门店是转化率最高的一条\n适合谁：有独立站或多渠道的消费品牌、做本地零售的品牌方"
+     },
+     {
+      "id": "2026-11-16-nectar-creator-agent",
+      "name": "Nectar Creator Agent",
+      "tagline": "Nectar 11月12日发布 Creator Agent：在3亿多个创作者档案里找人，不只看粉丝数和简介，而是读视频内容判断主题、受众互动、过往商业合作与语境里的品牌安全，甚至能找出内容里出现了你的产品但没打标签的人；给出排序后的推荐并随创作者热度变化自动补新人；按品牌自己的语气写个性化外联、建落地页收创作者信息、协调合同与寄样物流、跟踪活动结果，还记得之前的对话，不用维护表格；覆盖 Instagram 与 TikTok，全球可用，官方说后续会通过 MCP 开放给 AI 助手与自建 agent",
+      "stars": "11月12日发布",
+      "url": "https://www.tmcnet.com/usubmit/2026/11/12/10480792.htm",
+      "sceneTag": "📤 发行",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：达人营销最耗人的是翻社交平台、维护表格、一个个发私信，以及记不住上次聊到哪\n怎么用：先用它做已在用你产品但没打标签的挖掘，这批人转化率最高；外联文案让它按品牌语气出，但发出前人工过一遍；合同与寄样交给它协调，效果数据自己再核\n适合谁：20到2000个达人规模的消费品牌市场团队、做 TikTok 与 IG 铺量的跨境品牌"
+     },
+     {
+      "id": "2026-11-16-helium10-mcp",
+      "name": "Helium 10 MCP 连接器",
+      "tagline": "Helium 10 的 MCP 连接器本周被明确成一门单独计价的生意（此前 8 月已随 Helium agent 上线，这次把额度与范围讲清了）：Diamond 及以上套餐每月含1,000次 MCP 调用，加购500次50美元每月；覆盖13个亚马逊站点，另含美国的 Walmart 与 TikTok Shop；接 Claude、ChatGPT、Cursor 后可以直接在对话里查关键词、销量估算与竞品数据；条款明确禁止共享或转售 MCP 访问令牌；同一份资料里，AI 写 listing 的额度是 Platinum 终身5次、Diamond 每月100次，AI 广告（原 Adtomic）仅 Diamond 可用",
+      "stars": "Diamond 含 1000 次/月",
+      "url": "https://www.helium10.com/pricing",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：选品与关键词数据被锁在工具自己的界面里，要跟自己表格、广告、财务一起看就得导来导去\n怎么用：先算调用预算——1,000次每月大约等于每天30多次查询，跨店铺跨站点用会很快见底；把高频问题（某个关键词的容量、某个 ASIN 的估算销量）做成固定提示，别每次都重新组织\n适合谁：已经在 Diamond 档的亚马逊卖家、要用 agent 做选品分析的运营"
+     },
+     {
+      "id": "2026-11-16-insight-agent-store",
+      "name": "Insight Agent Store",
+      "tagline": "Insight 11月12日把 Agent Store 推到全球14个国家（美国、加拿大、澳洲、新西兰、新加坡、奥地利、比利时、法国、德国、意大利、荷兰、西班牙、瑞典、英国），目录扩到15个产品，新增6个：Quote Advisor（出报价前先算价格、库存、运费与合同条款，给出带出处的报价）、NDA Review Agent（按公司法律政策核保密协议）、Parts Order Assist（用 AI 目录检索带仓库与现场人员下单）、Logistics AI Command Center（多 agent 把物流团队的问题路由到专门 agent 给带数据的回答）、AI Flight Academy（游戏化培训加变革管理）、TokenScope（给财务看 token 消耗与用量）；每个产品都由 Insight 自己或通过其咨询与托管服务团队部署，官方称能把上线周期从几个月压到几天到几周",
+      "stars": "11月12日全球上线",
+      "url": "https://www.insight.com",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：agent 项目的难点从来不是买工具，而是谁负责部署、谁管 token 账单、出错谁背\n怎么用：把 TokenScope 这类用量可见性工具当成第一件要装的东西，先看清钱花在哪；部署服务比产品目录更值钱，验收时要求给失败恢复与权限边界的证据\n适合谁：要把 agent 从试点推到运营的中大型企业、IT 集成商"
+     },
+     {
+      "id": "2026-11-16-agentrun",
+      "name": "AgentRun",
+      "tagline": "11月12日在 Hacker News 亮相的开源项目 AgentRun（Apache-2.0，Parcha Labs）：在 Claude Code、Codex、OpenCode、pi 这些 harness 之上加三件事——学、续、管。学：每次跑完 agent 多一轮总结，把学到的东西写成 note、skill 或 workflow，经代码检查与一次评分后提交进 agent 自己的 git 目录，下次从那开始，官方举例同一个任务从10秒降到2秒、单次从0.05美元降到0.0077美元；续：每次运行都落在同一个存储里，服务器中途被杀重启后继续跑；管：审批、花费上限、一个控制台看什么在等你、什么失败了、什么在跑、花了多少，按天按 harness 按工具拆；需要 Node 24 以上，一条命令起服务，默认端口7340，可 Docker 可部署到 Render",
+      "stars": "HN 11月12日",
+      "url": "https://agentrun.ai",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：agent 每次都把同一件事重新学一遍——重读文档、重建计划，token 全花在重复上；跑长任务中途挂了就得从头来\n怎么用：用 npx 起本地服务，接一个 OpenRouter key 就能让所有 harness 共用一套模型；先开 learning 看它自己总结的东西靠不靠谱，再开花费上限\n适合谁：同时用多个 coding agent 的开发者、要跑小时级长任务的团队"
+     },
+     {
+      "id": "2026-11-16-radioso",
+      "name": "radioso",
+      "tagline": "11月9日在 Hacker News 的 Show HN 发布的开源对外客服 agent 平台（Apache-2.0，TypeScript 加 PostgreSQL）：定位是 Fin、Ada、Decagon 的开源替代，官方说法是要把贵到五位数月费和只会答 FAQ 的便宜机器人之间那段补上——自带 RAG、审计轨迹、客服收件箱、Slack 与邮件集成，可自托管也可用它的云；引擎跑多步交互并能执行动作：调你的 API、更新记录、下单；接 OpenAI、Anthropic 或其他模型；多租户层单独放 EE 许可，其余功能全在 Apache-2.0 里；已有客户用于技术答疑、课程预约、商品推荐与退货，部分做到92% 会话自动化；已发布 A2A Agent Card，服务可通过 MCP 调用",
+      "stars": "HN Show HN",
+      "url": "https://github.com/radioso-ai/radioso",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：自建客服 agent 时，真正难的是它周围的收件箱、人工接管、审计和集成，不是对话本身\n怎么用：用 Docker 自托管，先只接知识库答疑、把人工接管开关打开；上线前把审计轨迹接进你的日志系统，确认每次动作可回溯\n适合谁：要自建客服 agent 的 SaaS 与电商团队、做垂直行业交付的集成商"
+     },
+     {
+      "id": "2026-11-16-agentes-chat",
+      "name": "agentes-chat",
+      "tagline": "11月9日创建、几天内涨到六百多星的自托管项目（TypeScript，AGPL-3.0，Docker 部署）：把 Slack 那套频道与私信搬给人与 agent 混合的团队用，agent 跑在 Claude、ChatGPT/Codex、Gemini 或 Grok 上，每个 agent 有自己的 MCP 工具、独立的电脑与浏览器、routine、记忆与审批环节；有 Web、桌面与电话三种客户端；定位是让 agent 变成群里的同事而不是单独一个聊天窗口",
+      "stars": "新项目 675 星",
+      "url": "https://github.com/agentes-chat/agentes-chat",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：多个 agent 各开一个窗口，人要在几个界面之间搬上下文，谁在做什么也看不清\n怎么用：先在一个内部频道里放两个 agent（一个查数据、一个写文档），观察它们的记忆与审批是否按预期工作；给 agent 独立的电脑与浏览器意味着权限要单独审\n适合谁：想让团队与 agent 在同一处协作的工程团队、自托管偏好强的公司"
+     },
+     {
+      "id": "2026-11-16-plurai-simulation",
+      "name": "Plurai Simulation",
+      "tagline": "11月12日 Product Hunt 当日第一：给 agent 造一个模拟世界，让它在里面反复跑，每次跑完都变强一点；官方定位是 agent 的递归自我改进层，走 API 与开发者工具接入。同一天榜单里还有 Omnigraph（给 agent 用的开源图数据库）、Harness Memory（跨 harness 的长期记忆）、three.dev（在用户之前发现 agent 怎么失败），一整排都是让 agent 更可靠而不是让模型更聪明",
+      "stars": "PH 11月12日 #1",
+      "url": "https://www.producthunt.com/products/plurai",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：agent 上线前只能在真实流量里试错，错一次就是一次客诉\n怎么用：把最贵的失败场景（下错单、报错价、答错政策）先写成模拟用例，让它在沙箱里跑够再放出去；模拟通过不等于线上通过，仍要留灰度\n适合谁：要做 agent 上线前验证的团队、被 agent 错误坑过的业务方"
+     },
+     {
+      "id": "2026-11-16-youart-desktop",
+      "name": "YouArt Desktop App",
+      "tagline": "11月12日 Product Hunt 当日第二：官方一句话定位是给创意团队的 Codex——把设计、视频与营销素材的生产做成 agent 可调用的工作流，桌面端运行，带 MCP。同一天 PH 上还有 Templify AI（给不是编辑的人用的内容编辑器，11月13日至14日连续上榜）与 Adobe AI Assistant（在 Adobe 各应用里统一入口创建与编辑），内容生产这一侧的产品形态正在从一堆生成按钮收拢成一个能调工具的执行端",
+      "stars": "PH 11月12日 #2",
+      "url": "https://www.producthunt.com/products/youart",
+      "sceneTag": "🖥️ 内容生产",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：设计素材的生产散在十几个工具里，人负责在中间搬运和命名\n怎么用：先用它跑一条完整链路（brief 到成片到渠道尺寸），看哪一段还得人接；把品牌资产与禁用规则写进它的上下文，别指望它自己猜\n适合谁：做投放素材与短视频的内容团队、需要批量出图的电商运营"
+     },
+     {
+      "id": "2026-11-16-novaryns",
+      "name": "novaryns",
+      "tagline": "开源 AI 电商生图站（TypeScript，AGPL-3.0）：生图、套图、抠图、试穿、画布五件事放在一个界面里，目标是出商业级商品图；适合自部署，商品图这类素材不必上传到第三方；11月初还在推，属于把商业摄影那套流程搬进浏览器的一类",
+      "stars": "35 星",
+      "url": "https://github.com/usscottli-ctrl/novaryns",
+      "sceneTag": "🖥️ 内容生产",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：商品图外包一轮要等几天，改一版再等；商用素材又不敢随便传到第三方平台\n怎么用：自部署后先用它做抠图与套图（最标准化的两步），试穿与生图放在后面；出图后仍要人工核商品细节，AI 最容易改掉的是皮标、缝线与装饰位置\n适合谁：需要批量出商品图的跨境卖家、做详情页的运营"
+     },
+     {
+      "id": "2026-11-16-codex-tiktok-video-factory",
+      "name": "codex-tiktok-video-factory",
+      "tagline": "免费开源的 TikTok Shop 带货视频混剪工具（Python，MIT）：完整分析商品素材，生成多语言口播、视频剪辑、封面、文案与标签，支持 Codex Skill 调用与 FFmpeg 批量处理；定位是一条命令批量出片，素材来自商品页、不需要拍摄；8月最后更新，属于把选品到成片这一段压进脚本的一类工具",
+      "stars": "38 星",
+      "url": "https://github.com/yongyingZou/codex-tiktok-video-factory",
+      "sceneTag": "🛒 跨境电商",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：TikTok Shop 要的是量大且多语言的内容，人工剪一条要半小时起\n怎么用：先用一个 SKU 跑通素材分析到成片的链路，检查口播与字幕的多语言质量；批量前把封面模板与标签规则固定下来，避免每条都重新调\n适合谁：做 TikTok Shop 铺量的卖家、内容代运营"
+     },
+     {
+      "id": "2026-11-16-templify-ai",
+      "name": "Templify AI",
+      "tagline": "11月13日至14日连续上 Product Hunt 榜的内容编辑器，官方一句话是给不是编辑的人用的强内容编辑器：把排版、样式与素材规则做成模板，让不专业的人也能出一致的东西；和同周 Adobe AI Assistant、YouArt 放在一起看，内容生产的竞争点已经从能不能生成转到生成出来能不能直接用、且每次都一样",
+      "stars": "PH 11月13日",
+      "url": "https://www.producthunt.com/products/templify-ai",
+      "sceneTag": "🖥️ 内容生产",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：非设计岗做出来的物料每次都不一样，品牌一致性靠人盯\n怎么用：先把品牌规范（字体、色值、间距、logo 位置）固化成模板，再让 agent 往模板里填内容；生成后仍要人过一遍尺寸与合规\n适合谁：没有专职设计的电商与市场团队、要给一线人员发物料模板的品牌方"
+     }
+    ]
+   },
+   {
+    "type": "note",
+    "title": "📝 值得留意",
+    "items": [
+     {
+      "id": "2026-11-16-deepnote-initiative-bench",
+      "name": "Agent Initiative Benchmark",
+      "tagline": "Deepnote 11月13日发布 Agent Initiative Benchmark：把12个前沿模型放进同一家公司的 Slack 群里当 AI 同事，50个情境里40个需要它主动帮忙、10个正确做法是闭嘴，单个任务给180秒预算，既评帮得对不对也评该不该开口。结果 GPT-6 Astra 8.97分第一（10个沉默情境守住8个）、GPT-6.1 Sol 8.65分第二且单任务只花0.11美元、Anthropic Fable 5.2 8.17分第三但单任务1.87美元；折算成70人公司每月 Slack 监控账单，Sol 是281美元、Fable 5.2 是4,684美元；最极端一组是 Fable 5.1 每单3.02美元对 GPT-6 Luna 每单0.007美元，价差430倍而得分只差1.1分",
+      "stars": "11月13日发布",
+      "url": "https://github.com/deepnote/agent-initiative-benchmark",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：只看榜单分数选模型，会买到贵17倍还更差的组合；也没人测过 agent 该不该插话\n怎么用：给自己的场景建一个小评测集，把每任务成本与该沉默时沉默两项写进验收；高推理档位先跑通再谈放量\n适合谁：要给 agent 选型的产品与平台团队"
+     },
+     {
+      "id": "2026-11-16-site-agent-readiness",
+      "name": "网站对 agent 的可用性体检",
+      "tagline": "两组同周发布的数字值得放在一起看。LightSite AI 分析其基础设施上观测到的 agent 与网站交互，43% 的请求没有拿到记录在案的结果或相关链接，另外57% 才返回了业务信息、匹配结果或相关页面链接，而这些是具体的客户问题、不是例行抓取——意味着网站现在要会回答问题而不只是被搜到。Paligo 的调研则从另一头给出代价：411名受访者里七成在过去12个月每月至少遇到一次明显错误的 AI 回答或动作，14% 因此产生直接财务损失或营收影响，22% 出现流程或项目延误，18% 增加技术或算力成本，19% 涉及安全、合规或声誉后果",
+      "stars": "11月13日",
+      "url": "https://www.lightsite.ai",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：流量入口越来越多是 agent 在问，而你的网站只会渲染页面不会给答案\n怎么用：拿自家商品页与帮助中心做一次 agent 视角的体检——用 Claude 或 ChatGPT 问十个真实客户问题，看它能不能从你站点拿到可用的答案与链接；结构化数据、FAQ、库存与价格的可读性优先于视觉改版\n适合谁：做独立站与品牌官网的运营、负责 SEO 与 GEO 的人"
+     },
+     {
+      "id": "2026-11-16-united-blocks-agents",
+      "name": "United 封第三方 agent 订票",
+      "tagline": "美联航11月13日明确将限制未经授权的个人 AI 助手访问其订票与预订系统，理由是共享凭据带来的网络安全风险、非预期购买或账户变更，以及航空规则要求某些值机确认必须由人完成。同一周 Poppy 协议刚把 agent 怎么进门标准化，这条禁令说明技术能力不等于获准自动化：访问政策、身份验证、服务条款与行业监管都可能成为比模型能力更硬的限制",
+      "stars": "11月13日",
+      "url": "https://www.united.com",
+      "sceneTag": "📤 发行",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：判断一个帮用户跑腿的 agent 能不能做，先看目标网站让不让进\n怎么用：做 agent 前先读目标站点的服务条款与 robots，找官方 API 或 MCP 通道；被禁的场景别用共享账号硬闯，账号封停的代价由用户承担\n适合谁：做消费级 agent 的产品团队、依赖第三方平台数据的业务方"
+     },
+     {
+      "id": "2026-11-16-doubao-work-third-party",
+      "name": "豆包工作接入第三方模型",
+      "tagline": "11月12日字节的办公 Agent 产品豆包工作完成更新：在自研豆包2.1 Lite 与 Pro 之外，新增接入 Kimi K3.1 Pro、GLM 5.3、DeepSeek V4.1 Flash 等第三方模型，并按使用成本标注额度消耗倍率、由用户自己选。同周张一鸣在字节 AI 全员会上说追平 OpenAI 与 Anthropic 最早也要到2029或2030年，预训练数据规模仍是短板；彭博社则报道字节计划数周内推出类似 Meta Muse 的个人 AI 助手。渠道方开始把对手的模型摆上自己的货架，模型公司打参数战、渠道公司收上架费",
+      "stars": "11月12日更新",
+      "url": "https://www.doubao.com",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏢大型平台",
+      "usage": "解决什么问题：选模型时被单一供应商绑住，或者反过来为了省钱在不该省的地方省\n怎么用：把额度倍率当价格表看，重活给倍率高的模型、格式转换与摘要给倍率低的；同一份任务在两个模型上各跑一次做对比再定默认\n适合谁：用办公 agent 的团队、做模型路由的产品方"
+     },
+     {
+      "id": "2026-11-16-bland-tofu-1",
+      "name": "Bland Tofu-1",
+      "tagline": "旧金山语音 AI 公司 Bland 11月13日在 X 上发布全双工语音到语音模型 Tofu-1，官方称可在通话中同时听与说（而不是等对方说完再回应），企业研究预览申请已在产品页开放。全双工的意义在打断与重叠说话——真人对话里这两件事占很大比例，而现有语音 agent 大多只能轮流说",
+      "stars": "11月13日发布",
+      "url": "https://www.bland.ai",
+      "sceneTag": "🖥️ 内容生产",
+      "typeTag": "🔧小而美",
+      "usage": "解决什么问题：语音 agent 一听就像机器人，卡在不能被打断、不能同时回应\n怎么用：申请研究预览，先用真实客服录音回放测试打断与重叠场景；上线前把敏感操作（改地址、退款）留在人工确认环节\n适合谁：做电话客服与语音外呼的业务方"
+     },
+     {
+      "id": "2026-11-16-claude-code-review",
+      "name": "Claude Code 评审流程公开",
+      "tagline": "Anthropic 11月15日公开 Claude Code 团队的代码评审做法：分层流程，自动验证、AI 驱动评审与按风险分级的人工签核组合，官方口径是自报合并的 PR 翻倍以上、回退占比下降超40%；背景是 Claude 已经写了 Claude Code 自身约九成被合并的代码。这条的价值不在工具，而在流程——当大部分代码是 AI 写的，人的角色从写变成分级审批与定标准",
+      "stars": "11月15日公开",
+      "url": "https://claude.dev",
+      "sceneTag": "📡 信息与工作流提效",
+      "typeTag": "🏗️中型框架",
+      "usage": "解决什么问题：AI 写的代码占比越来越高，评审还是原来那套，等于把风险堆在合并那一刻\n怎么用：按改动风险分级——低风险（重命名、格式化、测试补充）走自动验证直接合，高风险（鉴权、支付、数据迁移）必须人工签核；把回退率当成比合并速度更重要的指标\n适合谁：用 AI 写代码的研发团队、要定 AI 代码规范的 Tech Lead"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-11-09",
   "weekday": "周一",
   "type": "weekly",
