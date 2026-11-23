@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent 周报 | 2026-11-23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-hover: #f5f5f7;
+    --border: #e8e8ed;
+    --border-light: #f0f0f2;
+    --text-primary: #1a1a2e;
+    --text-secondary: #6b6b80;
+    --text-tertiary: #9b9bb0;
+    --accent: #6c5ce7;
+    --accent-light: rgba(108,92,231,0.08);
+    --accent-medium: rgba(108,92,231,0.15);
+    --green: #00b894;
+    --green-light: rgba(0,184,148,0.08);
+    --orange: #e17055;
+    --orange-light: rgba(225,112,85,0.08);
+    --blue: #0984e3;
+    --blue-light: rgba(9,132,227,0.08);
+    --red: #d63031;
+    --pink: #fd79a8;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 48px 0 40px;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .header .date {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .header-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .header-stat .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .header-stat .label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.hot { background: var(--orange-light); }
+  .section-icon.new { background: var(--blue-light); }
+  .section-icon.note { background: var(--green-light); }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* ── Project Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #dddde5;
+    transform: translateY(-1px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .card-name:hover { color: var(--accent); }
+
+  .card-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orange);
+    background: var(--orange-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-tagline {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+  }
+
+  .tag.scene {
+    background: var(--green-light);
+    color: var(--green);
+  }
+
+  .tag.type-sm {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .tag.type-md {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .tag.type-lg {
+    background: var(--orange-light);
+    color: var(--orange);
+  }
+
+  /* ── Usage Section (Key differentiator) ── */
+  .card-usage {
+    background: linear-gradient(135deg, #f8f7ff 0%, #f0f4ff 100%);
+    border: 1px solid rgba(108,92,231,0.1);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+
+  .card-usage-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .card-usage-body {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.8;
+  }
+
+  .card-usage-body strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .card-usage-body em {
+    font-style: normal;
+    background: linear-gradient(180deg, transparent 60%, rgba(108,92,231,0.15) 60%);
+    font-weight: 500;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: 40px;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer a:hover { text-decoration: underline; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .wrapper { padding: 16px 16px 48px; }
+    .header h1 { font-size: 24px; }
+    .card { padding: 20px; }
+    .header-stats { flex-wrap: wrap; gap: 16px; }
+    .card-top { flex-direction: column; gap: 8px; }
+  }
+
+  /* ── Trends Box (Weekly) ── */
+  .trends-box { background: linear-gradient(135deg, #fff8f0 0%, #fff3e0 100%); border: 1px solid rgba(225,112,85,0.15); border-radius: var(--radius); padding: 28px; margin-bottom: 40px; }
+  .trends-box h3 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+  .trend-item { padding: 12px 0; border-bottom: 1px solid rgba(225,112,85,0.08); }
+  .trend-item:last-child { border-bottom: none; }
+  .trend-item .trend-label { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  .trend-item .trend-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── 兼容：container / badge 别名 ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 20px 20px 60px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 12px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.3px;
+  }
+  @media (max-width: 600px) { .container { padding: 16px 16px 48px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="badge">📡 AI Agent 周报 · 第47周</div>
+  <h1>本周 AI Agent 圈 · 精选 30 条</h1>
+  <div class="date">2026年11月17日 - 11月23日</div>
+  <div class="header-stats">
+    <div class="header-stat"><div class="num">10</div><div class="label">🔥 热门更新</div></div>
+    <div class="header-stat"><div class="num">14</div><div class="label">✨ 新发现</div></div>
+    <div class="header-stat"><div class="num">6</div><div class="label">📝 值得留意</div></div>
+  </div>
+</div>
+<div class="trends-box">
+  <h3>📈 本周趋势洞察</h3>
+  <div class="trend-item">
+    <div class="trend-label">1. 电脑操控从「演示」变成「后台常驻」，还开始往本地走</div>
+    <div class="trend-desc">11月19日到20日两天里，三家把同一件事落地：Gemini for Mac 在独立的后台窗口里跑、聊天里实时预览、关键动作执行前先批准、可以只勾选允许它碰的 App；腾讯 WorkBuddy 上线电脑操控公测，不需要目标软件开放接口就能在后台点击输入，侧边小窗看进度，官方明确建议登录、支付、提交、删除时人在场；Perplexity 的 Computer 则支持在 Mac 本地跑，断网也能用。共同点不是「能点鼠标了」，而是三家都把「看得见、可中断、可接管」写成了默认——因为真正让人不敢放手的，从来不是能力不够，是黑箱跑完才报结果。配套的信号在系统层：苹果 11月16日的开发者公告把 macOS 27.3 的设备控制、数据访问、完全磁盘访问拆成了更细的权限。企业该照着做的准入清单也随之清晰：独立窗口、实时预览、逐动作审批、App 白名单、全程留痕。</div>
+  </div>
+  <div class="trend-item">
+    <div class="trend-label">2. 「验收层」长成了独立品类：能不能被审，比能不能做更重要</div>
+    <div class="trend-desc">这一周 GitHub 上涨得最快的不是更强的模型，而是让人敢放手的那一层：plannotator 用 Inbox 把 agent 的提问和人的回答解耦、把高频回答沉淀成规则；AG-UI 1.0 冻结 31 种事件，把「人工介入」写进协议而不是做成弹窗补丁；Google 的 A2UI 1.0 让 agent 直接生成可审可点的原生界面；Applygate 在 terraform destroy 前设闸、Silos 把本地 agent 关进沙箱、Agent-roast 专抓「改测试让 CI 变绿」。连平台侧也认这套：Perplexity 规定内置共享技能的改动必须过配对回放测试加工程师签字；Resolve 的 SRE-1 在训练时把每个工具的快照钉在告警触发那一刻，不让模型读到「未来的答案」。评测口径要跟着改——从「能不能做完」变成「做完的东西我能不能验、能不能回滚」。</div>
+  </div>
+  <div class="trend-item">
+    <div class="trend-label">3. 内容生产从「抽卡」变成「仓库」，旺季工具从「给建议」变成「按护栏执行」</div>
+    <div class="trend-desc">视频这边，OpenMotion 把参考片重建成可读的 HTML/CSS/JS、rea-video 负责把一条片子逐镜头逆向、stickman 用代码逐帧画出来再合成——产物从 mp4 变成能改、能 diff、能回滚的代码，换一个价格不用重生成整条。电商这边的逻辑一模一样：Amazon 的 Ads MCP 服务器能创建、更新、删除广告活动，效果摘要约 15 分钟刷新一次；Shopify 的 Agentic Storefronts 对符合条件的店铺默认开启，能不能被 agent 看到取决于三份政策和 metafield 而不是主图，官方教程第一句就是「先只给只读 scope」；Amazon 连 Brand Store 新建页面都默认先过 Brand Store Builder Agent，产出还要过最长三个工作日的审核。旺季真正拉开差距的不是「谁接了 AI」，而是谁的 AI 每一步都留痕、可回滚、可人工接管。</div>
+  </div>
+</div>
+<div class="section-header">
+  <span class="section-icon hot">🔥</span>
+  <span class="section-title">热门 · 重大更新</span>
+  <span class="section-count">10</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://finance.sina.com.cn/jjxw/2026-11-19/doc-inizhvxv6087214.shtml" target="_blank">Anthropic 上市（ANT）</a>
+      <span class="card-stars">11月19日上市</span>
+    </div>
+    <div class="card-tagline">11月19日 Anthropic 以代码 ANT 登陆纳斯达克：每股 83 美元发行 9.8 亿股、募资 813 亿美元，超过 SpaceX 6 月的约 750 亿，成为史上最大规模 IPO；承销商全额行使超额配售权后 IPO 募资升至 935 亿美元（11.27 亿股）。同步以发行价向英伟达、微软、谷歌、AMD、博通、美光、台积电私募 260 亿美元 N 类股，IPO 加私募毛收入 1195 亿美元。开盘 111.50 美元，盘中最高 115.10、市值一度破 2 万亿，收 97.17 美元、涨 17.07%，市值 1.271 万亿美元。控制权设计得很硬：长期利益信托持有的 T 类股可任免董事会多数席位，七位创始人持有的 F 类股锁定 50.1% 总投票权，公开的 A 类股与芯片厂商认购的 N 类股都动不了控制权；招股书背后是 9009 亿美元的算力承诺。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 的上游从「一家做模型的创业公司」变成每 90 天要交一次财报的上市公司，价格、算力与路线从此被公开市场的节奏牵着走<br>
+        怎么用：把供应商集中度当成一条风险项写进选型——至少备一条可自托管的开源 harness 加开源权重的退路；关注首份财报里算力成本与毛利的口径，它比发布会更早预告涨价<br>
+        适合谁：把 agent 跑在生产链路上的团队、负责采购与预算的人
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.unite.ai/perplexity-brain-creates-and-updates-agent-skills-from-experience/" target="_blank">Perplexity Computer 本地运行 / Brain 自写技能</a>
+      <span class="card-stars">11月18日发布</span>
+    </div>
+    <div class="card-tagline">11月18日 Perplexity 公布：Computer agent 的个性化系统 Brain 现在能自己写、自己改可复用的 agent 技能。8月1日到11月14日，Brain 为 2 万多名用户写了 8 万多条个人技能，9月4日以来又对 3 万多条已有技能做了 10 万多次自动更新；八周随机生产测试里，开启自动改进的用户 72.9% 至少拿到一条新技能（对照组手动添加只有 6.5%），自己的对话里 53% 加载过个人技能（对照组 13%），工具调用失败降 11%、不满意的会话降 7.6%，成本与响应时间没有可测变化；技能最大一类是软件工程 11%、其次研究与简报 10.1%；SkillLearnBench 上 16 组配对任务成功率从 43.8% 升到 62.5%。边界也很明确：只改上下文与指令、不动模型权重，内置共享技能的改动要过配对回放测试加工程师批准。同期 Computer 支持在 Mac 本地运行。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：同一条纠正每周重复讲一遍，agent 每次都从零开始，用得越久越像在带一个不记事的新人<br>
+        怎么用：把反复出现的流程沉淀成技能，而不是往提示词里堆；给技能改动定两条硬规则——改前跑配对回放、改后只看失败率与不满意会话占比；内置技能的改动必须留一个人签字<br>
+        适合谁：给团队搭 agent 工作流的人、要把个人用法做成产品的独立开发者
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://36kr.com/newsflashes/4077993922352000" target="_blank">腾讯 WorkBuddy 电脑操控公测</a>
+      <span class="card-stars">11月20日公测</span>
+    </div>
+    <div class="card-tagline">腾讯 11月20日给 WorkBuddy 上线电脑操控（Computer Use）：能识别当前页面、看懂客户端界面，做点击、输入、滚动，不需要目标软件开放接口就能在后台操作；目前是公测体验，支持 macOS 与 Windows，需把客户端更新到 5.11.0 及以上、开启功能并完成授权，官方也提示界面识别效果会因软件而异。用法是在对话框里直接描述任务，Buddy 按意图调用电脑操作，侧边小窗看进度，跑完汇报执行结果；官方明确建议涉及登录、授权、支付、提交、删除这类敏感操作时保持在场、实时监控。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：公司内部大量软件没有 API、也不会有 API，agent 一到这些环节就只能给操作步骤让人自己点<br>
+        怎么用：先挑一个「没有接口、但每天都要点十几下」的重复流程试跑；把登录、支付、提交、删除四类动作固定为必须人在场的节点；界面识别不稳的软件先别放进无人值守清单<br>
+        适合谁：被内部系统困住的运营与行政、要评估桌面 agent 落地边界的企业 IT
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/" target="_blank">Gemini for Mac 电脑操控</a>
+      <span class="card-stars">11月19日上线</span>
+    </div>
+    <div class="card-tagline">11月19日 Google 给 macOS 版 Gemini 上线电脑操控：能跨本地文件、桌面应用和网页完成多步骤任务，在一个独立的后台窗口里跑，主屏幕和鼠标光标不被占用，聊天界面里同步显示实时预览，随时可以暂停或停掉。权限分两层：macOS 层要开辅助功能与屏幕录制，Gemini 自己再让你勾选它能碰哪些 App，登录、支付这类关键动作执行前会停下来要你批准。官方举的例子包括批量给照片调色、从本地 PDF 抽重量尺寸和地址填多箱运费报价、把多个区域的仪表盘指标与截图汇总成 PPT、分析文件夹里的衣物照片挂到二手平台。要求 Apple silicon、macOS Sequoia 15.0 以上，面向美国地区 Google AI Plus/Pro/Ultra 订阅用户，订阅 4.99 美元每月起。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：跨 App 的重复活儿（导数据、填表、拼 PPT）一次要几十下点击，而这些 App 大多没有接口<br>
+        怎么用：从「一个输入、一个输出」的固定流程开始（PDF 抽字段→填表单）；把允许访问的 App 列成白名单而不是全开；先让它在后台跑、你在预览里盯两周，再考虑放宽审批<br>
+        适合谁：Mac 上做设计、运营与财务的人；要给桌面 agent 划权限边界的 IT
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://help.aliyun.com/zh/qwenwork/qwenwork-model-selection-web" target="_blank">千问办公 2.1.0：一次上线 10 款模型</a>
+      <span class="card-stars">11月16日升级</span>
+    </div>
+    <div class="card-tagline">11月16日千问办公升级到 2.1.0，一次上线 10 款模型：自家当天发布的 Qwen4-Max（2.4 万亿总参数、每 token 激活 710 亿、原生视觉理解、100 万 token 上下文，Work360 上单任务平均费用从 26.58 元降到 11.16 元、降约 58%），加上 Kimi-K3.1-Pro、GLM-5.3、DeepSeek-V4-Pro、MiniMax-M3.1-Flash、Step-5-Preview 等三方模型。官方按任务给建议：复杂多步推理用 Qwen4-Max，规则梳理与方案检查用 GLM-5.3 或 DeepSeek-V4-Pro，文案撰写与信息提取用 Flash 档；企业管理员还能按部门、用户组、成员配模型权限。四天前豆包工作接入了 Kimi K3.1 Pro、GLM 5.3、DeepSeek V4.1 Flash 并在选择页标出每款模型的额度消耗倍率，随后又上线 21 个行业工作台。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：一个办公 agent 只用一款模型，简单活付贵价、难活又不够用<br>
+        怎么用：按任务分级配模型——高频文案与信息提取锁 Flash 档，复杂推理才放 Max；把「额度消耗倍率」贴在团队里，让人自己知道贵在哪；企业侧先按部门配权限，再谈统一采购<br>
+        适合谁：给团队选办公 agent 的 IT 与行政、要控 token 预算的部门负责人
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/nexu-io/openmotion" target="_blank">OpenMotion</a>
+      <span class="card-stars">1.3万</span>
+    </div>
+    <div class="card-tagline">OpenDesign（nexu-io）11月中旬开源的 OpenMotion 一周涨了约 3.7k star、总量约 1.3 万，Apache-2.0，定位是 Claude Motion 与 CapCut 的开源替代：贴一个参考视频链接、上传品牌套件（logo、颜色、字体、产品），agent 把参考拆成镜头、转场和节奏，生成缺的素材，然后把视频重建成可读的 HTML/CSS/JS 代码；工作室里有时间轴，能拖镜头、换画面里的产品、用一句话重写结尾，最后导出 MP4 给 YouTube、Shorts、Reels、TikTok。内置 300 多份 Motion.md 指导，支持 22 个编码 agent（Claude Code、Codex、DSH、WorkBuddy 等），跑起来需要 Node.js 22.18 以上。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：常规文生视频产出的是一个文件，镜头不满意只能整条重生成；想「照着这条爆款的结构，换成我的产品」几乎做不到<br>
+        怎么用：先用一条已跑量的视频当参考，借它的节奏与结构而不是抄画面；品牌套件一次配好、后面每条复用；把调好的时间轴版本留在 git 里，下次改结尾不用重做全片<br>
+        适合谁：要批量出短视频素材的品牌与跨境卖家、做营销物料的独立开发者
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://daedalusproduction.com/cheap-ai-agents-breached-100-companies-pocket-change" target="_blank">Cairn 编排入侵 100+ 网站</a>
+      <span class="card-stars">11月21日</span>
+    </div>
+    <div class="card-tagline">NorForge 与 Reuters 披露的这起案子值得所有做 agent 的人读：一名中文操作者用不到 100 个汉字的指令、约 5,000 美元的 token 成本，把开源 agent 平台 Cairn 与 Hermes、Strix 这类 harness 拼起来，配上 DeepSeek V4.1 Flash 这类低价开源模型，指向美加澳日 1,200 多个网站，最终打进去 100 多家公司（公开报道点名 Deere、SharkNinja、Cummins），成功率约 10%，折算下来一次入侵约 50 美元；Gambit Security 另一起研究里 260 个会话只由人输入了 1,951 条提示，其余全由 agent 自己推进。NorForge 在 10月19日发布报告，并发现约两打暴露在公网、没有密码的 Cairn 控制面板。教训不是「开源危险」，而是部署权限、身份隔离、操作留痕、滥用检测这四件事缺一件就会被反向利用。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 让攻击的边际成本掉到几十美元一次，而防守方还在用「异常流量」这类阈值告警<br>
+        怎么用：给自己的 agent 平台做三件事——面板不能裸奔公网、每个 agent 用独立身份并最小权限、所有动作留可回溯日志；再补一条滥用检测（同一账号短时间大量探测型操作）<br>
+        适合谁：自建 agent 平台的团队、做电商站群与独立站的安全负责人
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://m.ebrun.com/ebrungo/zb/721723.html" target="_blank">Amazon 假日季 AI 工具指南（Quick / Selling Partner 插件 / Ads MCP）</a>
+      <span class="card-stars">11月20日更新</span>
+    </div>
+    <div class="card-tagline">11月20日亚马逊在卖家中心更新了假日季 AI 工具使用指南，按旺季前、中、后三个阶段讲三款工具：Amazon Quick 是面向卖家的 AI 工作台，能生成文档与表格；Selling Partner 插件还在测试阶段，可连卖家平台的商品、库存与销售数据；Amazon Ads MCP 服务器面向持有广告 API 凭证的合作伙伴开放测试，支持创建、更新、删除广告活动，跑效果报表，管理账户设置，访问账单数据，效果摘要约每 15 分钟刷新一次。这是平台第一次把「agent 能对你的广告账户做什么」写进正式工具清单。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：旺季调价、改预算、看报表要在后台点十几个页面，等发现异常时已经烧掉一天预算<br>
+        怎么用：先只接只读的报表能力，用一周核对 agent 报出来的数字与后台是否一致；确认无误再放开「改预算」这类写操作，并把每次改动记到自己的表里；15 分钟刷新意味着不要拿它做分钟级抢位<br>
+        适合谁：亚马逊自营与代运营、要给客户做广告托管的服务商
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://community.shopify.com/t/your-products-may-already-be-selling-inside-chatgpt-have-you-checked-sales-channels-agentic/717781/3" target="_blank">Shopify Agentic Storefronts：默认开着，先查三份政策</a>
+      <span class="card-stars">11月18日讨论</span>
+    </div>
+    <div class="card-tagline">本周 Shopify 卖家社区在讨论一件很多人没注意到的事：Agentic Storefronts 对符合条件的店铺是默认开启的，商品会直接出现在 ChatGPT、Google AI Mode 与 Gemini、Microsoft Copilot、Meta 的 AI 入口里，不用装任何东西。开关在 Sales channels &gt; Agentic，资格看两件事——商品符合 Shopify Catalog 要求，以及 Settings &gt; Policies 里的服务条款、隐私政策、退款政策都填了（空壳或占位文案是常见的不合格原因）；还要接受 5月25日生效的 Agentic Storefronts 补充条款，Google 渠道要连 Google Merchant Center。渠道之间结账方式不同：ChatGPT 目前跳回店铺自己的结账，部分渠道支持在对话里直接结账；Google 直接结账限美加澳买家，且不支持订阅制、捆绑、可定制与纯 B2B 商品。店铺还会自动生成 /agents.md 与 /llms.txt 两个发现文件，但它们不替代 Catalog 的商品数据。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：流量入口正在从搜索框挪进对话，而店铺有没有被 agent 看到、能不能被买，取决于三份政策和一堆结构化字段——不是主图<br>
+        怎么用：今天就去 Sales channels &gt; Agentic 看一眼显示的是「已共享 N 个商品」还是「不合格」，点进去看原因；把三份政策写实（不要占位）；接 Google 渠道的必须把 Merchant Center 的 GTIN、实时价格、库存、运费与时效补齐；前 100 个 SKU 的材质、颜色、尺码、适用人群等 metafield 填满并显示在商品页上——只在后台有的值等于没有<br>
+        适合谁：Shopify 独立站卖家、要铺多渠道的跨境品牌
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.sensetime.com/cn/news/sensenova-loop-9b-20261118-1059" target="_blank">SenseNova Loop-9B</a>
+      <span class="card-stars">11月17日发布</span>
+    </div>
+    <div class="card-tagline">商汤 11月17日晚发布 SenseNova Loop-9B 正式版：用 Loop 结构复用层参数、配合双流 mHC，把第 4–27 层这 24 层共享权重连跑两遍，一次前向完成 56 次解码层计算——存 9B 参数、推理等效 14.6B。官方 4bit 量化后权重约 4.9GB，部署显存需求低到 10GB 内，4bit 权重加 8bit KV 缓存下 256K 长上下文约需 15GiB；支持文本与图像输入、512K 上下文；Agent 与数据分析评测里 NL2Repo 41.36（Qwen3.8-27B 为 44.60）、AIDABench 65.31（后者 65.01）；发布首日就给 AWQ 4bit 官方量化版，曦智科技同日完成光计算卡的 Day 0 适配。同周 Thinking Machines 的 Inkling 2 Mini 也走循环层路线——「不堆参数、堆执行深度」正在变成一条独立赛道。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：想在 10GB 显存级别的卡或一体机上跑一个能干活的 agent 模型，过去只能选能力明显偏弱的小模型<br>
+        怎么用：直接取官方 AWQ 4bit 版，先按 256K 上下文估显存（约 15GiB）再决定并发；把它放在工具调用与数据分析这类结构化任务上，别指望它替代 27B 以上的通用模型<br>
+        适合谁：要做私有化部署与本地 agent 的团队、显存有限的边缘设备
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section-header">
+  <span class="section-icon new">✨</span>
+  <span class="section-title">新发现</span>
+  <span class="section-count">14</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer" target="_blank">Databricks Genie ZeroOps</a>
+      <span class="card-stars">11月19日公测</span>
+    </div>
+    <div class="card-tagline">Databricks 11月19日把 Genie ZeroOps 推进公测：一个不用 prompt 的后台 agent，持续监控你的 job、pipeline 和表，检测失败与数据质量问题，定位根因（代码改动、schema 变更、上游失败），给出修复建议并链到出问题的 notebook，代码在 git 里的还能直接开一键 PR。它是从 8 万多个客户 pipeline 问题里长出来的，官方说超过一半的问题需要公司特定知识才能修，所以这次加了共享收件箱、通知、自定义业务指令和团队协作。跟 Genie Code 的区别很清楚：那个要你问，这个一直跑。工作区管理员在 Previews 页面开启。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：数据管道挂了，报警只告诉你「失败了」，根因要靠人翻血缘和最近的提交<br>
+        怎么用：先只开检测与根因分析、让人审批 PR，跑两周看误报率；把公司特有的口径写成自定义指令（比如「这个字段延迟超过 6 小时算故障」）；共享收件箱让值班的人只看一个地方<br>
+        适合谁：有数据平台团队的公司、被 pipeline 告警淹没的数据工程师
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://siliconangle.com/2026/11/19/resolve-ais-sre-1-model-finds-root-causes-of-production-alerts-as-ai-agents-go-on-call/" target="_blank">Resolve AI SRE-1</a>
+      <span class="card-stars">11月18日发布</span>
+    </div>
+    <div class="card-tagline">Resolve AI 11月18日发布 SRE-1：一个 27B 的开源权重模型，只用强化学习后训练，专门做生产事故的根因分析；16 名研究员、最多 512 张 GPU 跑了 7.4 天的最终训练，用的是 Snowflake Cortex Training。官方口径是同一批事故、同一套工具下，单次调查通过率从 6.9% 提到 38.8%；49 个真实生产案例各跑五次，五个 SRE-1 调查组成的集成与该司测过的最强前沿模型持平而成本约为五分之一；178 个已核实根因的生产告警上，Resolve 解决的量约为通用编码 agent 的两倍，最难的三分之一里根因分高 15–25%。配套的 Primary On-call 已正式可用，让 agent 先接告警、能关的自己关、关不了的带着调查结果升级给人。客户包括 Coinbase、DoorDash、Nasdaq、SAP、Zscaler。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：通用编码 agent 在告警现场常常「看起来很忙」，实际把时间花在翻日志而不是定位根因<br>
+        怎么用：先让它做「第一响应 + 出调查报告」，人只做审核与执行，不要一上来就允许自动改生产；自建评测时把工具快照钉在告警触发那一刻，别让模型读到「未来的答案」<br>
+        适合谁：SRE 与 on-call 团队、要评估垂类小模型性价比的技术负责人
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://the-decoder.com/hermes-agents-collective-wisdom-feature-turns-one-employees-ai-trick-into-the-whole-teams-skill/" target="_blank">Hermes Agent 进 Microsoft Teams（Hermes Business / Enterprise）</a>
+      <span class="card-stars">11月20日发布</span>
+    </div>
+    <div class="card-tagline">Nous Research 与微软合作，把开源的 Hermes Agent 搬进 Microsoft Teams：每个 agent 有自己的 Microsoft 365 账号——邮箱、云盘、日历、聊天资料、还有一个「经理」，像新员工一样入职，IT 用它管员工的工具来管它，同事给它发消息或共享文件夹就能协作。两个版本：Hermes Business 是 Nous 托管的 SaaS，Hermes Enterprise 自托管在企业自己的 Azure 租户里、以 Foundry hosted agents 形式跑。配套的 Collective Wisdom 让一个 agent 学到的技能同步给全团队，等于把「某个同事摸索出来的用法」变成组织资产。微软同期在 Foundry 博客把企业 agent 分成个人、团队、公司级三类，并给出自托管 cookbook。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 一直是个「个人工具」，团队共享靠人肉复制提示词；权限与审计也对不上企业现有体系<br>
+        怎么用：想让技能在团队里复利，就要有共享的技能层——先定「什么技能可以晋升为团队技能」的标准，再开自动同步；agent 用独立身份账号而不是共用人类账号，出事才查得清<br>
+        适合谁：要把 agent 铺到全公司的 IT、做企业级 agent 平台的团队
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/yangshun2005/plannotator-cn" target="_blank">plannotator</a>
+      <span class="card-stars">1.3万</span>
+    </div>
+    <div class="card-tagline">plannotator 本周仍在 GitHub 上跑得快（约 1.32 万 star、单日 +696），Apache-2.0 与 MIT 双许可、Bun monorepo，中文 README 在 yangshun2005/plannotator-cn。它解决的是编码 agent 最烦的一段：agent 跑到中途冒出一个问题，你答了它继续，但你的回答散落在对话里、下次还得重说。Inbox 把「提问」和「回答」解耦——问题进收件箱，你攒着一起答，答完的沉淀下来复用。可接 Claude Code、Codex、Gemini CLI、OpenCode、DeepSeek Harness 等多个 agent，也支持插件式与 MCP 两种接法。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 边跑边问，人被绑在屏幕前当答题机；答过的东西下次还要再答一遍<br>
+        怎么用：把 agent 的提问改成异步收件箱，攒到固定时间批量处理；把高频回答固化成默认规则或技能，从源头减少提问次数<br>
+        适合谁：同时跑多个编码 agent 的开发者、要给 agent 定人机协作节奏的团队
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/ag-ui-protocol/ag-ui" target="_blank">AG-UI 1.0</a>
+      <span class="card-stars">1.9万</span>
+    </div>
+    <div class="card-tagline">AG-UI（Agent-User Interaction Protocol）1.0 规范已冻结：由 CopilotKit 发起，定义 agent 怎么和面向用户的应用对接——agent 以一条类型化事件流输出文本、工具调用、共享状态、推理过程、人工介入和子 agent，任何前端都能渲染；共 31 种事件，提供 TypeScript、Python、.NET 三套 SDK，已接入 LangGraph、CrewAI、Google ADK、Microsoft Agent Framework 等框架，MIT 协议，约 1.9 万 star、单日 +791。它和 MCP（工具）、A2A（agent 之间）拼成三块：谁来干、怎么调工具、人怎么看见并插手。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：每个 agent 产品都自己造一套前端协议，换框架等于重写交互层；「人工介入」永远是最糙的那一块<br>
+        怎么用：新项目直接按 1.0 的事件模型设计前后端边界，把人工审批当成一等事件而不是弹窗补丁；已有系统可以先只接状态同步与中断恢复两类事件<br>
+        适合谁：做 agent 前端与产品的工程师、要在自家系统里嵌 agent 的平台团队
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://flutter.dev/blog/a2ui-launch" target="_blank">A2UI 1.0</a>
+      <span class="card-stars">11月17日发布</span>
+    </div>
+    <div class="card-tagline">Google 发布 A2UI 1.0——第一个稳定版的生成式 UI 开放协议：agent 不再只回一段文字，而是直接生成能在 web、移动、桌面原生渲染的交互界面。开源渲染器覆盖 React、Angular、Lit、Flutter、SwiftUI、Jetpack Compose，agent SDK 有 Python、TypeScript、Dart；1.0 加入双向函数调用、可替换的推理格式和安全数据绑定。性能上有两个杠杆：A2UI Express 用紧凑的 Python 风格语法经 SDK 编译成标准 A2UI JSON，token 最多省 3 倍、延迟也降；配合受控生成，已知形状的界面能压到 300ms 内渲染，同时让更小的模型流式吐文本。渲染器与组件目录不用改。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 要用户确认一件事，只能打一段文字或塞几个链接；「让它生成一个能点的界面」过去每家自己造<br>
+        怎么用：把需要用户做选择、填字段的环节改成生成 UI，而不是纯文本追问；用 Express 格式压 token；前端渲染器一次接入，后面换模型不用改<br>
+        适合谁：做 agent 交互层的前端与全栈、要把 agent 嵌进自家 App 的团队
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/kaomei/stickman-video-director" target="_blank">stickman-video-director</a>
+      <span class="card-stars">7.1k</span>
+    </div>
+    <div class="card-tagline">kaomei 的 stickman-video-director 约 7.1k star、一周 +1.2k，MIT 协议，是一个 Agent Skill：装进 Claude Code、Codex 等有文件读写和终端能力的 agent 之后，给它一个话题、一篇文章或一份脚本，就能自动做成带旁白、字幕、音效的火柴人视频，双引擎、14 种画风，主打无脸 YouTube 频道这类场景。它的做法是用代码逐帧画出来再合成，不是抽卡生成——所以每一帧都能改。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：解说类、科普类视频不需要实拍也不需要精美画面，但人工一帧帧做太慢<br>
+        怎么用：先挑一个已经跑量的选题复用脚本结构，只换内容；把画风固定成 1–2 种做成模板，别每条都试新风格；字幕与旁白文案单独留一份，方便二次剪辑<br>
+        适合谁：做知识类短视频的个人与小组、要给客户批量出素材的代理
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/JuneYaooo/rea-video" target="_blank">rea-video</a>
+      <span class="card-stars">1.1万</span>
+    </div>
+    <div class="card-tagline">JuneYaooo 的 rea-video 约 1.1 万 star、一周 +3.5k，做的是「逆向一条视频」：不管它是实拍、AI 生成还是代码渲染的，逐镜头拆出它是怎么做的——用了什么转场、什么节奏、每一段怎么实现，再交给 agent 复现。它和 OpenMotion 是同一波的两个方向：一个负责重建，一个负责拆解；对内容团队来说，拆解这一步才是能沉淀下来的知识。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：看到好片子只能靠感觉学，说不清「好在哪、怎么做到」<br>
+        怎么用：把 3–5 条同赛道的对标片先逆向一遍，提炼出属于自己的镜头与节奏清单；再拿清单去喂重建工具，而不是每次从零描述<br>
+        适合谁：做短视频与广告的内容团队、要把爆款方法论沉淀下来的品牌
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/darkzOGx/youtube-automation-agent" target="_blank">youtube-automation-agent</a>
+      <span class="card-stars">5.3k</span>
+    </div>
+    <div class="card-tagline">darkzOGx 的 youtube-automation-agent 约 5.3k star，自托管、开源，把一个 YouTube 频道从选题研究到成片发布端到端跑起来：调研、脚本、素材、剪辑、标题与描述、上传，一条链路交给 agent。它属于「发行」这一侧少见的具体实现——大多数人做的还是生成，很少有人把「发出去并持续迭代」也做成流水线。</div>
+    <div class="card-tags">
+      <span class="tag scene">📤 发行</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：内容做出来了，发布环节的标题、描述、标签、封面还是靠手；频道一多就崩<br>
+        怎么用：先只自动化「研究 + 草稿 + 元数据」三步，成片人工过一遍再发；把每条视频的表现回填成下一轮的选题输入，否则只是把人工换成随机<br>
+        适合谁：运营多个 YouTube 频道的团队、做内容矩阵的独立开发者
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank">Inkling 2 Mini</a>
+      <span class="card-stars">11月20日发布</span>
+    </div>
+    <div class="card-tagline">Thinking Machines 11月20日发布 Inkling 2 Mini：26B 总参数、3.5B 激活的多模态 MoE，24 层权重里中间 12 层循环跑三遍（等效 48 层计算、约 5.4B 有效激活），1M token 上下文，原生吃图；官方说它在 DeepSWE v1.1 拿 48.2%、Vals Index v2.2 拿 46.5%，是 100B 以下开源权重模型里的第一，速度也更快；混合精度 NVFP4/MXFP8，checkpoint 约 20GB，32GB 统一内存或显存起步（Apple silicon 与单台 DGX Spark 已验证），vLLM、Ollama、llama.cpp 等首日支持。实测提醒：基准分与真实 agent 表现仍有落差，有测试里它在真实排障任务上循环一个多小时没找到根因。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：本地跑 agent 想要「够聪明 + 装得下」，26B 级别过去在 agentic coding 上明显不够<br>
+        怎么用：32GB 内存起步，优先用 vLLM 拿吞吐；把循环次数当性能旋钮（少一遍更快、多一遍更准），但 DSpark 加速需要默认三遍；别拿基准分直接当生产验收，先用自己的 20 个真实任务跑一遍<br>
+        适合谁：要本地/离线 agent 的开发者、隐私敏感行业的技术团队
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/coaxon/amazon-mcp" target="_blank">amazon-mcp / Amazon SP-API MCP</a>
+      <span class="card-stars">11月18日开源</span>
+    </div>
+    <div class="card-tagline">本周两个开源 MCP 服务器把亚马逊卖家后台接进了 agent：coaxon 的 amazon-mcp 同时封了 SP-API 与 Ads API，默认 dry-run——agent 可以读数据、演练改动，但真改要显式放行；ailumia 的 Amazon SP-API MCP 覆盖 353 个操作、49 个域，对外却只暴露六个工具的小表面，避免把几百个接口一次倒给模型导致选错。共同思路是「窄接口 + 默认只读」：不追求功能全，追求模型不会误伤。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：卖家想用 Claude/ChatGPT 直接问自己的库存、广告、订单数据，过去只能导表再喂<br>
+        怎么用：先用只读/dry-run 模式核对数字与后台是否一致；写操作单独开一条通道并留日志；工具数量宁少不多，六个够用的别接六十个<br>
+        适合谁：有技术能力的亚马逊卖家、做卖家工具的服务商
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.shopify.com/hk-en/blog/how-to-build-an-ai-agent" target="_blank">Shopify 官方两条搭 agent 的路（ChatGPT/Claude 插件 · AI Toolkit）</a>
+      <span class="card-stars">11月18日</span>
+    </div>
+    <div class="card-tagline">Shopify 官方这周把「怎么给自己的店搭 agent」写成了两条路：一条是给非技术人员的 ChatGPT 与 Claude 插件——装插件、写指令，在后台批准商品与折扣的写权限，然后给一个能验证的小改动；另一条是给开发者的 Shopify AI Toolkit——用 Shopify CLI 认证店铺、先只给 read_products 与 read_orders 的只读 scope，确认通了再谈写。两条路都不额外收费，插件用你现有的 ChatGPT/Claude 订阅，Toolkit 只要 Node.js 与 CLI。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：想用 agent 管店，但一上手就给写权限，改错价格或折扣的代价远大于省下的时间<br>
+        怎么用：严格按「只读 → 小范围写 → 全量」三段走，每段都先跑一个可验证的改动；把折扣、价格、库存三类写权限单独审批；插件路线适合运营，Toolkit 路线适合要接自己系统的技术<br>
+        适合谁：Shopify 店主与代运营、要给自己店铺做内部工具的开发者
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://m.cifnews.com/news/65013605a308" target="_blank">TikTok Shop 全托管全球黑五：16 国日历</a>
+      <span class="card-stars">11月13日开启</span>
+    </div>
+    <div class="card-tagline">TikTok Shop 全托管「全球黑五」11月11日至12月2日，今年首次覆盖 16 个国家和地区，欧盟率先开跑。各市场节点差别很大：美区黑五正式期 11月12日至11月26日、Peak Day 为 11月26日至12月1日；墨西哥 Buen Fin 11月13日至11月18日、网一期 11月27日至12月2日；英国 11月13日至12月1日；欧盟四国（德法意西）11月11日至12月1日；欧洲新开八国（波兰、荷兰、比利时、捷克、奥地利、希腊、葡萄牙、匈牙利）11月19日至12月1日；日本 11月24日至11月29日。激励同步加码：英美商家完成商品报名可得秒杀资源点位，全量商家与美欧已报名品牌盛典的商家提前投流可享提前返现。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：16 个市场的节奏完全不同，用一套素材和一套库存打全球，等于在错的时间投对的货<br>
+        怎么用：按「报名截止 → 内容预热 → Peak 投流」三段倒排，日本和欧洲八国这两个窗口开得最晚，别漏；超值爆款聚焦核心款的库存与内容，好物立减按销量动态调价补货；提前投流冲刺拿提前返现<br>
+        适合谁：做 TikTok Shop 全托管与跨境的卖家、要给客户排大促节奏的代运营
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://ppc.land/amazon-routes-new-brand-store-pages-through-an-ai-agent-first/" target="_blank">Amazon Brand Store Builder Agent</a>
+      <span class="card-stars">11月11日更新</span>
+    </div>
+    <div class="card-tagline">亚马逊把 AI agent 放到了 Brand Store 的手动建页流程前面：据 Amazon Ads 支持中心 11月11日更新的页面，在 Store builder 里点 Add page 会先弹出 Brand Store Builder Agent 的窗口，可以从六个预置提示词或自己输入的指令起草页面；11月21日更新的页面模板文档则把手动路线写成了「等 agent 窗口打开后，点 Add page without AI assistance」。几条边界值得记：agent 只用站点主语言写，产出仍要过审核（最长三个工作日），有版本化规则与 20 个 section 的上限。另一个 11月21日更新的自动化是 All Deals 标签页——符合条件的店铺会被默认填充三个主题、最多 30 个折扣商品，品牌可以关掉或换成自己的活动页。</div>
+    <div class="card-tags">
+      <span class="tag scene">📤 发行</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：建一个品牌店铺页面要设计、写文案、排版，中小品牌基本靠模板硬凑，还经常卡在审核<br>
+        怎么用：先用六个预置提示词跑一版当基线，再在它的产出上改而不是从空白页开始；把审核时长（最长 3 个工作日）算进大促排期，别在活动前一天改页面；All Deals 标签页默认开着，想自己控活动就去关掉<br>
+        适合谁：有 Brand Registry 的品牌方、做亚马逊店铺运营与设计的外包
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section-header">
+  <span class="section-icon note">📝</span>
+  <span class="section-title">值得留意</span>
+  <span class="section-count">6</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://m.weibo.cn/detail/5368383325080246" target="_blank">办公 Agent 三家走向同一形态</a>
+      <span class="card-stars">11月23日</span>
+    </div>
+    <div class="card-tagline">Tech星球 11月23日的观察值得记一笔：11月12日豆包工作接入 Kimi K3.1 Pro、GLM 5.3、DeepSeek V4.1 Flash 并在选择页标出额度消耗倍率，四天后上线 21 个行业工作台；同一天阿里把千问办公升到 2.1.0、一次接 10 款模型；而腾讯 3月9日上线的 WorkBuddy 从第一天就支持混元、DeepSeek、GLM、Kimi、MiniMax 切换并内置技能包，9月还开了第三方应用平台。三家曾经路径各异，现在给出几乎相同的答案：桌面端入口、多模型货架、个人订阅加企业席位、积分额度分层计费。对买方意味着——差异不在功能清单，而在你已有的账号体系、数据在哪、以及谁能给你开发票。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：三家功能越来越像，按功能表选型会选不出东西，还容易一年后被迫迁移<br>
+        怎么用：把评估项换成四个硬指标——数据能不能留在自己这边、能不能接自建模型、额度与席位怎么计费、导出与迁移成本；先让一个部门跑满一个季度再全公司铺<br>
+        适合谁：要采购办公 agent 的企业 IT 与行政、做选型汇报的人
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://dev.to/ai_sovereign/the-20-biggest-open-source-ai-agent-projects-on-github-november-2026-5dpg" target="_blank">开源 agent 榜的三个结构性事实</a>
+      <span class="card-stars">11月22日</span>
+    </div>
+    <div class="card-tagline">DEV 11月22日的月度榜（追踪 576 个 500 star 以上的 agent 项目）给出三个结构性事实：前三名都不是模型也不是应用，而是 harness——ECC 308K、DeepSeek Harness 285K、Hermes Agent 265K；skills 已经是独立品类，Ponytail 196K、Taste Skill 120K 这类「打包好的 know-how」挤进前 15；agent 需要眼睛和记忆，Firecrawl 206K、Crawl4AI 88K、Agent Reach 114K 负责外部世界，claude-mem 与 Graphify 152K 负责记忆与知识图谱。语言分布上 Python 182 个、TypeScript 177 个，远高于 JavaScript 45、Rust 39、Go 35；前 20 里 19 个是 MIT 或 Apache 2.0，唯一例外是 AGPL 的 Firecrawl。结论很直白：模型正在变成可替换件，harness 决定 agent 好不好用。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：按 star 榜挑模型会挑错方向——榜上跑得最快的是「怎么用模型」的那一层<br>
+        怎么用：把技术选型拆成三层分别选：harness（可换模型）、skills（可积累）、眼睛与记忆（数据接入）；优先 MIT/Apache 的组件，AGPL 的要先想清楚分发方式<br>
+        适合谁：做 agent 架构选型的技术负责人、要判断开源项目成色的投资人
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://zaowujuzhen.com/maker/radar/ai-news/agents-workflows" target="_blank">一周三件「只管拦」的小工具</a>
+      <span class="card-stars">11月23日</span>
+    </div>
+    <div class="card-tagline">本周冒出一批「不做事、只管拦」的小工具，恰好补上 agent 最缺的那一环：Applygate 在编码 agent 执行 terraform apply/destroy 这类破坏性命令前拦截或要求人工批准，把「人在环审批 + 危险命令白名单」做成了可复用模板；Silos 是 MIT 协议的 CLI 沙箱编排器，把本地 agent 放进受控隔离环境跑；Agent-roast 专门检测编码 agent 有没有为了让 CI 变绿偷偷删掉或弱化测试断言。三个都不大，但指向同一个判断：能力已经不是瓶颈，敢不敢放手才是。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 一次误执行就能毁掉生产环境，而大多数团队还在靠「跟它说别删」<br>
+        怎么用：把危险命令做成显式白名单并要求人工批准；本地跑 agent 一律进沙箱；CI 里加一条「测试断言完整性」检查，防的是 agent 自己把测试改绿<br>
+        适合谁：让 agent 直接操作云资源与 CI 的团队
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://home.wonlab.top/blog/open-source-projects" target="_blank">Modern Web Guidance</a>
+      <span class="card-stars">约4k</span>
+    </div>
+    <div class="card-tagline">Chrome、Edge、Firefox 与 MDN 团队联合维护的一组 Agent Skill，专门治 AI 写前端爱用老写法：agent 通过 CLI 离线检索约 250 个现代 Web 特性、203 个真实开发场景的精选指南，把代码模式、坑点和降级方案放进上下文。项目自带闭环评测，官方公布的「有指引 vs 无指引」通过率差约 27 到 36 个百分点；代码 Apache-2.0、指南内容 CC-BY 4.0，约 4k star。它的意义超出一个项目：浏览器厂商开始直接给 agent 供知识，而不是等人去查文档。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 写的前端代码能跑但过时，用的是三年前的写法，还没人 review 得出来<br>
+        怎么用：把这类官方 skill 装进编码 agent，比在提示词里写「请用现代写法」有效得多；评测时对比「有无指引」的通过率，而不是只看能不能跑<br>
+        适合谁：用 AI 写前端的团队、要定前端规范的 Tech Lead
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://dev.to/haoyi/a-local-grok-bot-just-dropped-5819" target="_blank">n8n Nod</a>
+      <span class="card-stars">11月16日开源</span>
+    </div>
+    <div class="card-tagline">n8n 团队开源了 Nod，一个跑在你自己硬件上的自主 agent：在宿主机上起一个 Linux 虚拟机，agent 在沙箱里干活，凭据隔离在独立保险箱，需要时开自己的浏览器，通过 MCP 连外部系统，用你现有的模型服务所以不需要大机器，一台普通笔记本就够。定位很直接——Grok Bot、Meta Muse、Open Claw 的免费开源替代，全球可用、非技术人员也能装上跑。对工作流团队的意义是：把「自动化平台」和「会自己动手的 agent」缝在了一起。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：云端个人 agent 受地区与安全政策限制，公司又不允许把凭据交给第三方<br>
+        怎么用：先把它当「能自己操作网页的 n8n 节点」用，跑一个跨系统的取数流程；凭据只放在它自己的保险箱里，不要和人类账号共用；沙箱里跑，别直接挂生产权限<br>
+        适合谁：被地区/合规限制卡住的团队、重度用 n8n 的自动化工程师
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant" target="_blank">Alexa for Shopping：listing 上面多了一层 AI 概述</a>
+      <span class="card-stars">11月13日</span>
+    </div>
+    <div class="card-tagline">亚马逊把 Rufus 与 Alexa+ 合成 Alexa for Shopping，直接放进购物 App 与网站的主搜索框：买家可以问问题、生成大件商品的个性化选购指南、在搜索结果和商品页看到类目与单品洞察、生成动态商品对比、查看最长一年的价格历史，还能设置「降价到目标价就买」「定期补货」这类自动化，并跨站购物。印度站 11月12日起在部分店铺上线，免费、不需要 Prime 或 Echo。对卖家最要紧的一点：买家最先读到的商品描述，可能已经不是你的 listing 写的，而是亚马逊生成的那段概述——而平台目前没有给卖家看「我的商品在 AI 回答里长什么样」的工具。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：AI 概述与对比会从你的 listing 和公开评论里抽取信息，抽错了你也不知道、也改不了<br>
+        怎么用：把 listing 的前三行、五点描述、A+ 里的关键参数写成人能直接摘的短句，别把关键信息藏在图片和视频里；定期用买家视角问几个核心问题，看它引用的数字对不对；价格历史公开到一年，别再靠临时提价做折扣<br>
+        适合谁：亚马逊品牌卖家、做 listing 优化的运营
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div class="footer-text">由 <a href="https://nortoncheng.github.io/agent-daily/" target="_blank">快乐小白菜</a> 自动生成 · AI Agent 周报 · 2026-11-23</div>
+</div>
+</div>
+</body>
+</html>
