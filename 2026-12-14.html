@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent 周报 | 2026-12-14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-hover: #f5f5f7;
+    --border: #e8e8ed;
+    --border-light: #f0f0f2;
+    --text-primary: #1a1a2e;
+    --text-secondary: #6b6b80;
+    --text-tertiary: #9b9bb0;
+    --accent: #6c5ce7;
+    --accent-light: rgba(108,92,231,0.08);
+    --accent-medium: rgba(108,92,231,0.15);
+    --green: #00b894;
+    --green-light: rgba(0,184,148,0.08);
+    --orange: #e17055;
+    --orange-light: rgba(225,112,85,0.08);
+    --blue: #0984e3;
+    --blue-light: rgba(9,132,227,0.08);
+    --red: #d63031;
+    --pink: #fd79a8;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 48px 0 40px;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .header .date {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .header-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .header-stat .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .header-stat .label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.hot { background: var(--orange-light); }
+  .section-icon.new { background: var(--blue-light); }
+  .section-icon.note { background: var(--green-light); }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* ── Project Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #dddde5;
+    transform: translateY(-1px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .card-name:hover { color: var(--accent); }
+
+  .card-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orange);
+    background: var(--orange-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-tagline {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+  }
+
+  .tag.scene {
+    background: var(--green-light);
+    color: var(--green);
+  }
+
+  .tag.type-sm {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .tag.type-md {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .tag.type-lg {
+    background: var(--orange-light);
+    color: var(--orange);
+  }
+
+  /* ── Usage Section (Key differentiator) ── */
+  .card-usage {
+    background: linear-gradient(135deg, #f8f7ff 0%, #f0f4ff 100%);
+    border: 1px solid rgba(108,92,231,0.1);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+
+  .card-usage-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .card-usage-body {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.8;
+  }
+
+  .card-usage-body strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .card-usage-body em {
+    font-style: normal;
+    background: linear-gradient(180deg, transparent 60%, rgba(108,92,231,0.15) 60%);
+    font-weight: 500;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: 40px;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .footer a:hover { text-decoration: underline; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .wrapper { padding: 16px 16px 48px; }
+    .header h1 { font-size: 24px; }
+    .card { padding: 20px; }
+    .header-stats { flex-wrap: wrap; gap: 16px; }
+    .card-top { flex-direction: column; gap: 8px; }
+  }
+
+  /* ── Trends Box (Weekly) ── */
+  .trends-box { background: linear-gradient(135deg, #fff8f0 0%, #fff3e0 100%); border: 1px solid rgba(225,112,85,0.15); border-radius: var(--radius); padding: 28px; margin-bottom: 40px; }
+  .trends-box h3 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+  .trend-item { padding: 12px 0; border-bottom: 1px solid rgba(225,112,85,0.08); }
+  .trend-item:last-child { border-bottom: none; }
+  .trend-item .trend-label { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  .trend-item .trend-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── 兼容：container / badge 别名 ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 20px 20px 60px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 12px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.3px;
+  }
+  @media (max-width: 600px) { .container { padding: 16px 16px 48px; } }
+
+  /* ── 兼容：container / badge 别名 ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 20px 20px 60px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 12px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.3px;
+  }
+  @media (max-width: 600px) { .container { padding: 16px 16px 48px; } }
+
+  /* ── 兼容：container / badge 别名 ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 20px 20px 60px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 12px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.3px;
+  }
+  @media (max-width: 600px) { .container { padding: 16px 16px 48px; } }
+
+  /* ── 兼容：container / badge 别名 ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 20px 20px 60px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 12px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.3px;
+  }
+  @media (max-width: 600px) { .container { padding: 16px 16px 48px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="badge">📡 AI Agent 周报 · 第50周</div>
+  <h1>本周 AI Agent 圈 · 精选 32 条</h1>
+  <div class="date">2026年12月8日 - 12月14日</div>
+  <div class="header-stats">
+    <div class="header-stat"><div class="num">8</div><div class="label">🔥 热门更新</div></div>
+    <div class="header-stat"><div class="num">15</div><div class="label">✨ 新发现</div></div>
+    <div class="header-stat"><div class="num">9</div><div class="label">📝 值得留意</div></div>
+  </div>
+</div>
+<div class="trends-box">
+  <h3>📈 本周趋势洞察</h3>
+  <div class="trend-item">
+    <div class="trend-label">① Harness 战争：竞争从「模型多强」转向「壳子多薄」</div>
+    <div class="trend-desc">微软研究院的 FreeHand 用一段 200 词说明 + 一个 bash 工具，在 5 个基准 11 组设置里全胜 Codex、Claude Code、Gemini CLI，平均高 5.1 分、成本低 49%；Orca 自己不带模型，把近 40 种 CLI 编排成流水线，单周再涨 1.8 万星。两件事指向同一个结论：前沿模型的能力已经溢出，官方脚手架反而在拖后腿。本周该问的问题不是「用哪个模型」，而是「我的 agent 壳子是不是太重」。</div>
+  </div>
+  <div class="trend-item">
+    <div class="trend-label">② 视频生成进入「长镜头 + 可编辑」阶段</div>
+    <div class="trend-desc">阿里 HappyWan 单次直出 45 秒、FLUX 3.1 带原生同步音、Midjourney V9 支持 4K 放大与跨场景人脸一致、商汤 Realita 做到 24fps 实时且连续 24 小时不变脸。生成质量不再是瓶颈，瓶颈变成了「分镜能不能改、素材能不能复用」。内容团队的工作流正在从「抽卡」变成「写脚本 + 逐段编辑」。</div>
+  </div>
+  <div class="trend-item">
+    <div class="trend-label">③ 合规成本系统性转移给卖家，工具是唯一杠杆</div>
+    <div class="trend-desc">TikTok Shop 美区直邮保证金从 1500 美元翻到 3000 美元（12/28 前补足）、Temu 英代欧代强制执行、EUDR 12/30 截止、Etsy AI 条款 12/16 生效、Amazon 12/18 预付退货面单死线。平台一边加码合规，一边把工具递过来——妙手一次性放出 205 个 MCP 工具、Shopify Protect 免费自动生效。今年的结论很清楚：合规是硬成本，省不掉的只能靠工具效率找回来。</div>
+  </div>
+</div>
+<div class="section-header">
+  <span class="section-icon hot">🔥</span>
+  <span class="section-title">热门 · 重大更新</span>
+  <span class="section-count">8</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://openai.com/index/gpt-6-3-astra/" target="_blank">GPT-6.3 Astra</a>
+      <span class="card-stars">12月11日发布</span>
+    </div>
+    <div class="card-tagline">原生音视频 Token 化、Persistent 模式最长 24 小时连续运行、Terminal-Bench 4.1 得 67.3%（Gemini 4 Neon 61.2%、Opus 5.5 65.8%）；单任务成本 6.13 美元，只有 Fable 5.2 的四分之一，API 价格维持 8/40 美元每百万 Token。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：长链路 agent 最怕两件事——跑到一半断上下文、跑完一算账比人力还贵。Astra 把「持续运行」和「单位成本」同时往下压。<br>
+        怎么用：API 直接换 model 名即可，Plus/Pro/Business 配额翻三倍；长任务挂 Persistent 模式跑满 24 小时，中途用自然语言插话改方向；音视频素材可直接作为 Token 输入，不用先转写。<br>
+        适合谁：做长周期自动化（监控、批量处理、多轮调研）的团队；对单任务成本敏感的 agent 产品。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.anthropic.com/news" target="_blank">Claude Duet 全量上线</a>
+      <span class="card-stars">12月11日 GA</span>
+    </div>
+    <div class="card-tagline">结束 Research Preview，向 Pro/Max/Ultra/Team 全面开放并取消等待名单；独立 App 覆盖 iOS/Android/Mac/Web，云端专属电脑 + 远程浏览器 + 15000 个 Connectors，还能在对话里直接拉起 Claude Code 会话下指令。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：过去让 AI 干活要人肉在浏览器里复制粘贴。Duet 把「AI 有自己的电脑」变成默认能力——它自己开浏览器、登录、填表、跑代码。<br>
+        怎么用：装独立 App 后用自然语言派活，Auto 模式让它自主决定调哪个工具；浏览器里看不到你的账号密码（独立 Classifier 把关）；需要写代码时在对话里直接起 Claude Code 会话。<br>
+        适合谁：需要跨系统跑流程的运营/研究岗；想把重复操作整体外包给 AI 的个人和小团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/anthropics/claude-code/releases" target="_blank">Claude Code 2.1.345</a>
+      <span class="card-stars">12月10日更新</span>
+    </div>
+    <div class="card-tagline">105 项变更、52 项修复：/workflows 可按 p 恢复被中断的工作流（已完成的 agent 不重跑）、400K token 自动压缩、REVIEW.md 做团队代码审查基准、claude mcp add --web 一条命令接远程 MCP。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：多 agent 工作流最痛的是「跑到第 8 步断了要从头来」。断点可恢复之后，长任务的沉没成本大幅下降。<br>
+        怎么用：工作流中断后输入 /workflows 按 p 恢复；团队在仓库根放 REVIEW.md 写清审查基准，agent 会按它自查；远程 MCP 用 claude mcp add --web 接入，不用本地起进程。<br>
+        适合谁：用 Claude Code 跑多步重构/迁移的工程团队；需要 Entra ID 或 Workforce Identity 登录的组织。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/microsoft/freehand" target="_blank">微软 FreeHand</a>
+      <span class="card-stars">9.2k · 周涨 8.8k</span>
+    </div>
+    <div class="card-tagline">微软研究院联合西交大/浙大/复旦的开源 agent harness，反直觉地「把架子拆到最少」：约 200 词环境说明 + 一个 bash 工具 + 模型自管的对话记录 + 一个成本/上下文仪表。5 个基准 11 组设置全胜 Codex、Claude Code、Gemini CLI，平均高 5.1 分、成本低 49%。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：官方 harness 往往把工具、超时、上下文策略写死，前沿模型反而被束缚。FreeHand 把这些决定权交还模型，换来更低成本和更快速度。<br>
+        怎么用：pip install freehand-ai（macOS/Linux），配任意前沿模型 API 即可跑；OSWorld 场景下 GPT-6 Astra 拿 76.2 分只花 3.96 美元（官方 harness 要 14.94 美元）。<br>
+        适合谁：手上只有前沿模型、想压 agent 成本的研究/工程团队。注意目前是 alpha 且没有沙箱，不可信代码必须放进容器或虚拟机。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://tongyi.aliyun.com/" target="_blank">阿里 HappyWan</a>
+      <span class="card-stars">12月8日发布</span>
+    </div>
+    <div class="card-tagline">全球首个单次直出 45 秒视频的模型，支持 70 组全模态参考（50 图 + 10 视频 + 10 音频）、数十种语言方言、时间戳级精准编辑；API 480P/720P/1080P 分别 0.3/0.6/1.2 元每秒。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：短视频最贵的不是生成，是「镜头接不上」。45 秒一次成片意味着一条完整口播或产品演示不用拼接，人物和场景在长镜头里保持一致。<br>
+        怎么用：官网或千问 App 输入脚本，上传参考图/视频/音频锁定风格与人物；成片后用时间戳定位改某几秒的台词或画面；批量生产走 API，45 秒 1080P 约 54 元。<br>
+        适合谁：做产品演示、口播、带货短视频的内容团队；需要多语言版本出海的品牌。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.shopify.com/news" target="_blank">Shopify Protect</a>
+      <span class="card-stars">12月10日上线</span>
+    </div>
+    <div class="card-tagline">把欺诈与争议工具整合成一套：Shopify Payments 商户免费自动生效，近 6 个月已拦下 28 亿笔高风险支付，卡测试攻击拦截量是 1 月的 17 倍；一笔 100 美元的争议，实际成本约 238 美元。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：跨境卖家最怕「钱没收到还倒赔」——欺诈争议占销售额 0.5% 的商户，银行批准率中位数低 7.4 个百分点。Protect 把风控前置到支付环节。<br>
+        怎么用：用 Shopify Payments 的店铺自动开启，无需申请；用 Rule Builder 回放过去 90 天订单做规则预演，看新规则会拦掉多少真实订单；Shop Pay 订单的欺诈争议由 Shopify 承担损失。<br>
+        适合谁：客单价高、争议率高的跨境独立站；刚被卡测试攻击扫过的店铺。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://seller.tiktokglobalshop.com/university/new-policies" target="_blank">TikTok Shop 美区直邮保证金翻倍</a>
+      <span class="card-stars">12月23日生效</span>
+    </div>
+    <div class="card-tagline">已开通美国跨境直邮的非全托管商家，基础保证金从 1500 美元上调到 3000 美元；12 月 23 日前已入驻的须在 12 月 28 日前补足，逾期直接撤销直邮权限（撤销后标准回落到 1500 美元）。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：这是现金占用问题，不是规则问题——3000 美元只是基础保证金，还要按类目叠加类目保证金和风险场景保证金。<br>
+        怎么用：立刻登 Seller Center 查当前保证金构成，把基础、类目、风险三项加总算真实占用资金；12 月 28 日前补足，别等权限被撤再申诉；同期新加坡本土站 12 月 28 日上调佣金，3C 类涨幅最大。<br>
+        适合谁：做美区跨境直邮的非全托管卖家；多店铺运营、需要重算现金流的团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.91miaoshou.com/" target="_blank">妙手 MCP</a>
+      <span class="card-stars">205 个工具</span>
+    </div>
+    <div class="card-tagline">12 月 11 日上线，首期 48 个业务分组、205 个工具，覆盖 TikTok Shop、Temu 半托管等主流平台，把上架、改价、订单、库存这些动作变成 agent 可直接调用的接口。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：ERP 的痛点是「人要在界面里点」，MCP 的痛点是「AI 不知道你的店铺有什么」。妙手把 ERP 能力 MCP 化，agent 才能真的接管批量操作。<br>
+        怎么用：在支持 MCP 的客户端（Claude、Codex、Cursor 等）里配置妙手 MCP 服务，按业务分组授权；先拿一个店铺跑「批量改标题」这类低风险动作验证权限边界，再放开订单和库存。<br>
+        适合谁：多平台多店铺运营、每天要处理大量重复上架改价的团队。
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section-header">
+  <span class="section-icon new">✨</span>
+  <span class="section-title">新发现</span>
+  <span class="section-count">15</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank">Microsoft Copilot Studio 12月更新</a>
+      <span class="card-stars">12月9日</span>
+    </div>
+    <div class="card-tagline">MCP apps 进入 preview（对话里直接内嵌可交互界面）、memory 转 GA、agent accounts 给每个 agent 独立 M365 身份、computer use 用 Edge 云浏览器操作网页、msagent CLI 进 preview。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：企业 agent 一直卡在两件事——「对话里只能出文字」和「agent 没有自己的身份」。MCP apps 让 agent 返回表单和看板，agent accounts 让权限审计有据可查。<br>
+        怎么用：在 Copilot Studio 里给 agent 挂 MCP server 并声明 UI 组件；需要操作没有 API 的老系统时开 computer use；用 msagent CLI 把 agent 纳入 CI/CD。<br>
+        适合谁：已在 M365 体系内的企业；需要合规审计的 agent 落地项目。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://docs.perplexity.ai/" target="_blank">Perplexity Agent API 浏览器工具</a>
+      <span class="card-stars">12月10日</span>
+    </div>
+    <div class="card-tagline">沙箱里跑 Chromium，暴露 23 个函数，优先读 accessibility tree 而不是截图；BU Bench V2.1 上 GPT-6.2 Sol 组合 75.1%（每任务 0.60 美元）、Gemini 4 Neon 73.5%、Opus 5.5 67.1%，均高于各家自带的 computer use。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：自己搭浏览器 agent 要处理反爬、登录态、截图 token 爆炸。托管版把这三件麻烦事打包，按 20 分钟 0.03 美元计费。<br>
+        怎么用：在 Agent API 里启用 browser tool，用 Code Mode 把多步操作写成脚本一次执行；注意它没有域名白名单（等于能访问内网，安全要自己兜），不能和文档输入或 pplx_browser MCP 同用，ZDR 组织不可用。<br>
+        适合谁：要做网页采集和表单自动化的团队；想对比自建方案成本的开发者。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://docs.n8n.io/release-notes/" target="_blank">n8n 3.5 / 3.6</a>
+      <span class="card-stars">v3.5.4 stable</span>
+    </div>
+    <div class="card-tagline">12 月 1 日起 v3 成为 Cloud/Docker/GitHub 默认版本：3.5 带来 Postgres 表结构列举、Custom Model Endpoint 节点、编辑器默认切 QuickJS 表达式引擎；3.6 beta 加了 Skills API、MySQL LOAD DATA、Teams Trigger 过滤。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：v3 是破坏性升级——AI Agent v1 节点被删（Conversational/ReAct/Plan and Execute/SQL Agent 全没），Code node 超时默认从 300 秒砍到 60 秒，2024-2025 年做的 Telegram bot 大概率受影响。<br>
+        怎么用：先在 2.x 上跑 Settings 里的 Migration Report 导出清单，把 AI Agent v1 换成 Tools Agent 并重测 prompt；Code node 超时显式设置；固定镜像 tag，别让 Watchtower 自动拉大版本。<br>
+        适合谁：把 n8n 当生产系统用的团队；1.x/2.x 必须在 2027 年 1 月 31 日前完成迁移。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/genspark-ai/genoffice" target="_blank">Genspark GenOffice</a>
+      <span class="card-stars">新开源</span>
+    </div>
+    <div class="card-tagline">开源的 AI Office 套件，直接编辑真实的 .docx/.xlsx/.pptx 文件而不是生成 Markdown 再导出，自带 CLI 和 agent skill，可被 Claude Code、Codex 直接调用。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：AI 写文档最大的坑是「格式全丢」——生成的 Markdown 一导入 Word 就得重排。GenOffice 在真实 Office 文件上做增量修改，保留原有样式、编号、页眉页脚。<br>
+        怎么用：装 CLI 后让 agent 以 skill 方式调用，指令写成「在第三节插入表格并保持样式」这类具体动作；批量处理用 CLI 脚本跑目录。<br>
+        适合谁：需要批量出交付文档的咨询和方案岗；想把 Office 操作纳入 agent 流水线的团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank">ChromeDevTools MCP</a>
+      <span class="card-stars">62k</span>
+    </div>
+    <div class="card-tagline">Chrome 官方出品的 DevTools MCP server，让 agent 直接读控制台、网络请求、性能 trace 和 DOM，而不是靠截图猜页面在干什么。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：浏览器 agent 失败时最难排查的是「它看到的是不是真实页面」。接上 DevTools 后，agent 能读到 console 报错和失败请求，定位问题从「重试」变成「读日志」。<br>
+        怎么用：npx 起 server 并在 MCP 客户端注册，指定要连接的 Chrome 实例；让 agent 在操作失败时先拉 network 面板和 console 再决定下一步。<br>
+        适合谁：做前端自动化测试和网页采集的工程团队；调试自建浏览器 agent 的开发者。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/jackwener/OpenCLI" target="_blank">OpenCLI</a>
+      <span class="card-stars">33k · 周涨 575</span>
+    </div>
+    <div class="card-tagline">把已登录的 Chrome 会话变成 agent 可驱动的 CLI，内置 170 多个站点适配器，不用处理 cookie、登录、反爬，直接以命令行方式抓取和操作。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：网页采集 80% 的时间花在登录态和反爬上。复用你已登录的浏览器会话，等于天然带着真实身份和指纹。<br>
+        怎么用：本地起 Chrome 并登录目标站点，OpenCLI 接管该会话，按站点名调用适配器；没有适配器的站点用通用模式自己写选择器。<br>
+        适合谁：需要抓取登录后数据的运营和研究岗；不想维护 Playwright 脚本的开发者。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/iflytek/iFly-Skills" target="_blank">讯飞 iFly-Skills</a>
+      <span class="card-stars">新开源</span>
+    </div>
+    <div class="card-tagline">科大讯飞把 ASR、OCR、翻译、文本校对、多模态理解打包成 agent 可调用的技能集，配合 astron-agent 企业级 agentic 工作流平台使用。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：中文场景的语音识别、票据 OCR、方言转写，开源方案准确率普遍不够，商业 API 又要一个个对接。<br>
+        怎么用：作为 skill 挂进 agent，按能力名调用；长音频先切分再并发识别；配合 astron-agent 做多步编排（录音→转写→摘要→推送）。<br>
+        适合谁：做会议纪要、客服质检、票据处理的中文团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/thesysdev/openui" target="_blank">OpenUI</a>
+      <span class="card-stars">22.5k · 周涨 5.9k</span>
+    </div>
+    <div class="card-tagline">生成式 UI 的开放标准，让模型用声明式语法直接产出可交互界面（表格、表单、看板），而不是吐一堆 HTML 让前端返工。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：agent 输出结构化数据时，纯文本难读、纯 HTML 难维护。OpenUI 用一套受约束的组件语法，让模型产出前端能直接渲染的界面描述。<br>
+        怎么用：后端接入 OpenUI 渲染器，把模型输出 schema 限定为组件集合；前端按组件库映射，样式统一由设计系统控制。<br>
+        适合谁：做 AI 原生应用的前端和全栈；需要「对话即界面」的产品。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/koala73/worldmonitor" target="_blank">WorldMonitor</a>
+      <span class="card-stars">实时情报</span>
+    </div>
+    <div class="card-tagline">实时全球情报仪表盘，把新闻、航运、航班、灾害等公开信号汇到一张图，自带 REST API 和 MCP，可直接给 agent 当「世界状态」数据源。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：做宏观判断时信息散在几十个站点，人工刷不过来。WorldMonitor 把信号归一化后提供 API，agent 才能持续「看世界」。<br>
+        怎么用：自托管后接 MCP，让 agent 定时拉取并按地区或主题过滤；配合告警规则，只在异常时推送。<br>
+        适合谁：做跨境选品国别研究、供应链风险监控的团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://github.com/QwenLM/Qwen-SVG" target="_blank">Qwen-SVG</a>
+      <span class="card-stars">研究项目</span>
+    </div>
+    <div class="card-tagline">用一份可编辑的 SVG 代码同时表达图像、视频、文字和音频——CodeAudio 把音频存成余弦波值，由 JS 在播放时还原，九项任务统一到一个表示空间。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：多模态生成的结果通常是不可编辑的黑盒（一张图、一段 mp4）。SVG 是文本，可 diff、可改、可版本管理，等于把生成结果变成源码。<br>
+        怎么用：让模型输出 SVG 代码，浏览器直接渲染；改内容就是改代码里的某个坐标或文字节点；音频场景用它做轻量音效嵌入。<br>
+        适合谁：做可编辑素材、需要批量微调的设计工程团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.midjourney.com/" target="_blank">Midjourney V9</a>
+      <span class="card-stars">12月11日默认</span>
+    </div>
+    <div class="card-tagline">12 月 11 日成为默认模型：提示词长度上限是 V8.2 的四倍、新增 Thinking 模式、4K 放大（标准图 4 倍、高清 2 倍到 4096px）、支持单向横向或纵向重复、跨场景人脸一致性。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：商用出图最缺的是「分辨率够 + 同一角色能在不同场景复用」。V9 把这两件事一起解决，减少后期拼贴。<br>
+        怎么用：提示词可以直接写成段落级描述（四倍长度别浪费在堆词上）；角色一致性用同一参考图跨场景生成；出图后走 4K 放大再交付印刷或大屏。<br>
+        适合谁：品牌视觉、电商主图、游戏美术的前期概念。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://blackforestlabs.ai/" target="_blank">FLUX 3.1 Video</a>
+      <span class="card-stars">12月9日</span>
+    </div>
+    <div class="card-tagline">Black Forest Labs 的视频模型，支持最多 8 张图、视频片段、音轨混合参考，生成 5-20 秒带原生同步声音的视频，720p 原生可升 1080p/1440p/4K，九种画幅。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：多数视频模型要么没声音、要么音画对不上，后期还要单独配音效。原生同步音意味着一次生成就是可用的成片素材。<br>
+        怎么用：用图 + 视频片段 + 音轨三者组合锁定风格、动作和节奏；5 秒适合广告切片，20 秒适合产品演示；画幅按投放平台一次选对，避免二次裁切。<br>
+        适合谁：做广告素材、社媒短视频的创意团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://mvland.meitu.com/" target="_blank">MVLAND 编剧模式</a>
+      <span class="card-stars">12月10日</span>
+    </div>
+    <div class="card-tagline">美图旗下音乐视频工具的新模式：上传音乐 + 选角色风格 + 输入故事想法，自动拆成分段剧情，逐段生成可编辑视频片段，最后合成完整 MV。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：MV 制作的门槛不在生成单个镜头，而在「跟着音乐结构讲一个故事」。编剧模式把编曲段落和叙事节拍对齐。<br>
+        怎么用：先选一首歌让它分析段落；再给一句故事梗概，它会给出分段脚本；逐段改画面，满意后一键合成。<br>
+        适合谁：独立音乐人、做品牌短片的小团队；预算不够拍实景的宣传片。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.sensetime.com/" target="_blank">商汤 SenseNova Realita</a>
+      <span class="card-stars">12月12日开源</span>
+    </div>
+    <div class="card-tagline">开源实时视频生成模型：24fps 实时出画、动作指令最快 0.7 秒响应、连续生成超过 24 小时人物与背景保持一致，同步上线实时视频交互 API。</div>
+    <div class="card-tags">
+      <span class="tag scene">🖥️ 内容生产</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：数字人直播最大的两个坑是「动作延迟」和「播久了脸变」。Realita 把延迟压到亚秒级、把一致性拉到 24 小时以上。<br>
+        怎么用：走实时视频交互 API，把主播动作和表情指令流式喂进去；长时段直播用固定人物参考锁定身份；配合 TTS 做完整口播链路。<br>
+        适合谁：做 24 小时无人直播的电商团队；需要虚拟主播的品牌。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.producthunt.com/" target="_blank">Tabifai</a>
+      <span class="card-stars">PH 12/12 第3</span>
+    </div>
+    <div class="card-tagline">用 AI 直接构建并自动修复网页爬虫：描述要抓什么，它生成爬虫，页面改版后自己修，不用每次找开发重写选择器。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：爬虫的维护成本远高于开发成本——目标站一改 DOM，脚本全废。Tabifai 把「坏了自动修」作为核心能力。<br>
+        怎么用：用自然语言描述字段和目标站，生成后先跑小样本校对；把结果接到表格或 webhook；定期让它自检，失败时自动重试并告警。<br>
+        适合谁：做竞品监控和价格采集的运营；没有专职爬虫工程师的小团队。
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section-header">
+  <span class="section-icon note">📝</span>
+  <span class="section-title">值得留意</span>
+  <span class="section-count">9</span>
+</div>
+<div class="grid">
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.producthunt.com/" target="_blank">Weaver</a>
+      <span class="card-stars">PH 12/12 第1</span>
+    </div>
+    <div class="card-tagline">12 月 12 日 Product Hunt 日榜第一，面向邮件与消息的主动式 AI agent——不等你问，它先读、先归类、先起草，把「收件箱管理」变成「审阅草稿」。</div>
+    <div class="card-tags">
+      <span class="tag scene">📡 信息与工作流提效</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：收件箱的负担不是「读」，是「判断优先级 + 写回复」。主动式 agent 把这两步做在前面，人只做批准。<br>
+        怎么用：授权邮箱和 IM，设定哪些发件人或关键词需要立刻提醒；让它按你的历史语气起草回复；敏感动作（发送、付款）设为必须确认。<br>
+        适合谁：每天处理上百封邮件的一人公司、销售和客服岗。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.producthunt.com/" target="_blank">Tickabee</a>
+      <span class="card-stars">PH 12/12 第7</span>
+    </div>
+    <div class="card-tagline">直接在 ChatGPT 和 Claude 里排社交媒体——不用切到 Buffer 或 Hootsuite，在对话里就把内容排期、发布、看反馈走完。</div>
+    <div class="card-tags">
+      <span class="tag scene">📤 发行</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：内容分发的断点在「写完了还要换个工具去发」。把排期能力塞进模型对话，等于让写作和发行在同一个上下文里完成。<br>
+        怎么用：在支持 MCP 的客户端里接入 Tickabee，让它读取你的内容日历；用自然语言说「把这周三条改到明早九点发」；发布前设一道人工确认。<br>
+        适合谁：个人创作者、小团队社媒运营；多平台分发的品牌。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.producthunt.com/" target="_blank">SoloRiff</a>
+      <span class="card-stars">PH 12/12 第12</span>
+    </div>
+    <div class="card-tagline">主动式 AI 销售 agent：自己找线索、跑演示、推进到成单，不是等你录入 CRM 才动。</div>
+    <div class="card-tags">
+      <span class="tag scene">📤 发行</span>
+      <span class="tag type-sm">🔧小而美</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：B2B 销售最耗时的是前期筛选和首次触达。主动式 agent 把「找对人 + 说对第一句」自动化。<br>
+        怎么用：定义理想客户画像和排除条件，让它按周产出线索清单；演示环节用它的自动 demo 承接；所有外发内容走人工审批队列。<br>
+        适合谁：一人销售团队、早期 SaaS 创始人；需要规模化外呼式触达的增长团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://blog.google/products/ads-commerce/" target="_blank">Google Ads AI 功能拆分归因</a>
+      <span class="card-stars">12月11日</span>
+    </div>
+    <div class="card-tagline">Search Insights 里把「AI 到底帮了多少」拆开看：搜索词匹配、文案定制、Final URL 扩展三项单独及两两组合各自的表现，不再是一个笼统的 AI 开关。</div>
+    <div class="card-tags">
+      <span class="tag scene">📤 发行</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：以前只知道「开了 AI 效果变好或变差」，不知道是哪一项在起作用，预算没法精准加码。<br>
+        怎么用：在 Search Insights 里按单项功能对比同周期数据；保留表现最好的单项、关掉拖后腿的组合；配合 DVA+ 广告的自动策略（Brand+ / Performance+）一起看。<br>
+        适合谁：投放预算较大的独立站和品牌；需要向老板解释 AI 投放 ROI 的操盘手。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.jisou.com/" target="_blank">即搜科技 AI 出海矩阵</a>
+      <span class="card-stars">98 个 MCP 工具</span>
+    </div>
+    <div class="card-tagline">12 月 8 日发布六款 AI 出海产品：渡鸥 DOOU 找买家、豹发 GEO 覆盖 5 个国内加 4 个海外引擎、喵剪 Lab、观澜云、智岛 OS，外加免费出海检测报告，开放 98 个 MCP 工具。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：B2B 出海最难的是「客户在哪」——6sense 2026 年 11 月调研显示 81% 的 B2B 买家在评估供应商时已经用大模型。GEO 优化的价值就在这里。<br>
+        怎么用：先用免费检测报告看自家品牌在 9 个引擎里的可见度；再用渡鸥按行业筛买家线索；把 98 个 MCP 工具接进自己的 agent 做批量触达。<br>
+        适合谁：做 B2B 出海的工厂和贸易商；想验证 GEO 效果的品牌方。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.ecer.com/" target="_blank">EcerClaw</a>
+      <span class="card-stars">12月8日</span>
+    </div>
+    <div class="card-tagline">Ecer.com 推出的四个模块：Claw Editor 做 SEO、Claw Writer 做 GEO、Claw Customer Service 做多语言客服、Claw CRM 管客户，围绕 B2B 独立站的一条链路。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-md">🏗️中型框架</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：B2B 独立站的痛点是内容、客服、CRM 三套系统互不相通，询盘进来后没人跟。EcerClaw 把四件事放在一个工作台里。<br>
+        怎么用：先让 Editor 批量生成产品页和行业文章（带结构化数据），再用 Writer 针对 AI 引擎优化问答式内容；客服模块配多语言话术库；CRM 里设询盘 24 小时未回自动提醒。<br>
+        适合谁：做 B2B 独立站的工贸一体企业；需要多语言客服的小团队。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://seller.temu.com/" target="_blank">Temu 英代欧代强制 + EUDR 死线</a>
+      <span class="card-stars">12月8日 / 12月30日</span>
+    </div>
+    <div class="card-tagline">12 月 8 日起 Temu 强制执行英代（UKCA/CE 授权代表）和欧代（EU 授权代表）信息，无合规文件商品直接下架或禁售；EUDR 方面 12 月 30 日截止，木制品和纸制品不享受小微延期，缺 DDS 编号无法清关，最高罚欧盟营业额 4%。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：这不是补个资料，是铺货模式的结构性风险——一份质检报告盖不住多个变体，一个欧代无法为无溯源路径的产品背书。<br>
+        怎么用：48 小时内清点在售 SKU 的 CE 符合性声明、技术文档、欧代备案；高风险品类（带电、玩具、化妆品、防护）优先补办；木制品和纸制品立刻申请 DDS 参考编号，别指望小微延期。<br>
+        适合谁：做欧美站的 Temu 卖家；铺货型团队需要重新评估 SKU 结构。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://sellercentral.amazon.com/" target="_blank">Amazon FBM 预付退货面单死线</a>
+      <span class="card-stars">12月18日</span>
+    </div>
+    <div class="card-tagline">所有美国站卖家自配送退货（重货大件暂时豁免），须在 7 个自然日内通过 Manage seller-fulfilled returns 上传预付标签或全额退款；只填地址的标签、以及通过买家消息发的标签都不再算数。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：这是纯现金流风险。60 美元订单的退货标签约 11 美元，20 美元商品漏掉截止日比付标签多亏 9 美元；平台尚未说明 SAFE-T 索赔能否报销这笔费用。<br>
+        怎么用：这周就把 Manage seller-fulfilled returns 的自动化模板配好，把 7 天倒计时接到日历告警；重货大件确认是否仍在豁免范围；把「买家消息发标签」的老流程彻底停掉。<br>
+        适合谁：做美国站自发货的卖家；大件、重货类目的运营。
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <a class="card-name" href="https://www.etsy.com/legal/" target="_blank">Etsy AI 条款 12月16日生效</a>
+      <span class="card-stars">12月16日</span>
+    </div>
+    <div class="card-tagline">新条款允许 Etsy 及授权第三方使用卖家内容训练 AI/ML 模型，美国卖家目前没有通用退出机制。</div>
+    <div class="card-tags">
+      <span class="tag scene">🛒 跨境电商</span>
+      <span class="tag type-lg">🏢大型平台</span>
+    </div>
+    <div class="card-usage">
+      <div class="card-usage-header">📋 使用说明</div>
+      <div class="card-usage-body">
+        解决什么问题：这是「你的商品图和文案会被用来训练模型」的授权问题，影响的是原创设计卖家的核心资产。<br>
+        怎么用：核对店铺里是否有不希望被用于训练的高价值原创图；关注后续是否开放 opt-out；对核心设计保留可追溯的创作证据（时间戳、源文件、过程稿）。<br>
+        适合谁：做原创设计和手工艺的 Etsy 卖家。
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <div class="footer-text">由 <a href="https://nortoncheng.github.io/agent-daily/" target="_blank">快乐小白菜</a> 自动生成 · AI Agent 周报 · 2026-12-14</div>
+</div>
+</div>
+</body>
+</html>
